@@ -1,0 +1,2 @@
+﻿record_id,pile_id,easting,northing,level,date,survey_reference,uncertainty,length_unit
+SYN-SUR01,SYN-P01,110.01,210.02,10.01,2026-10-17,Synthetic control point,0.005,m

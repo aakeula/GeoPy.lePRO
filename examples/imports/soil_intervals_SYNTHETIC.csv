@@ -1,0 +1,2 @@
+﻿record_id,borehole_id,top_depth,bottom_depth,description,length_unit
+SYN-I01,SYN-BH01,0,1.5,SYNTHETIC description only,m

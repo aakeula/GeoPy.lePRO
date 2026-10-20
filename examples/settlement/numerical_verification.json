@@ -1,0 +1,31 @@
+{
+  "toe_only": {
+    "expected_m": 0.005160864287993193,
+    "actual_m": 0.005160864287993193,
+    "error_m": 0.0,
+    "tolerance_m": 1e-10
+  },
+  "linear_shaft": {
+    "expected_m": 0.001614120676068244,
+    "actual_m": 0.0016141197668315492,
+    "relative_error": 5.633015599844911e-07,
+    "tolerance_relative": 0.002
+  },
+  "nonlinear_demo": {
+    "status": "converged",
+    "head_m": 0.03353700078404426,
+    "fine_head_m": 0.03353700078404424,
+    "relative_mesh_difference": 6.20707911413043e-16,
+    "max_equilibrium_error_kN": 2.2737367544323206e-13,
+    "max_compatibility_error_m": 3.3881317890172014e-21
+  },
+  "published_plateau_mechanics_only": {
+    "source": "TZPILE 2021 section 5.2; pipe pile, not bored-pile validation; 90/92 kN source discrepancy",
+    "expected_rounded_head_mm": 15.6,
+    "actual_head_mm": 15.595657082611346,
+    "tolerance_mm": 0.01,
+    "expected_rounded_load_kN": 259.6,
+    "actual_load_kN": 259.6460032938488,
+    "tolerance_kN": 0.2
+  }
+}

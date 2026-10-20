@@ -1,0 +1,2 @@
+﻿record_id,borehole_id,top_depth,bottom_depth,sample_type,date,length_unit
+SYN-S01,SYN-BH01,0.5,1,Synthetic disturbed sample,2026-10-17,m

@@ -1,0 +1,129 @@
+{
+  "name": "SYN axial load-transfer",
+  "excluded_conditions_absent": {
+    "groups": true,
+    "cyclic": true,
+    "consolidation": true,
+    "downdrag": true,
+    "lateral": true,
+    "time_dependent": true,
+    "rock_socket": true,
+    "cracking": true,
+    "body_force": true
+  },
+  "pile_type": "circular_bored",
+  "loading": "monotonic_compression",
+  "units": {
+    "length": "m",
+    "force": "kN",
+    "stress": "kPa"
+  },
+  "diameter_m": 0.5,
+  "length_m": 4.0,
+  "elastic_modulus_kPa": 30000000.0,
+  "pile_id": "SYN-11A-P1",
+  "geometry_provenance": {
+    "category": "assumed",
+    "source": "SYNTHETIC numerical fixture only",
+    "uncertainty": "Not field calibrated",
+    "applicability": "Synthetic verification"
+  },
+  "stiffness_provenance": {
+    "category": "assumed",
+    "source": "SYNTHETIC numerical fixture only",
+    "uncertainty": "Not field calibrated",
+    "applicability": "Synthetic verification"
+  },
+  "head_elevation_m": 10.0,
+  "datum": "Synthetic datum",
+  "base": {
+    "category": "assumed",
+    "source": "SYNTHETIC numerical fixture only",
+    "uncertainty": "Not field calibrated",
+    "applicability": "Synthetic verification",
+    "points": [
+      [
+        0,
+        0
+      ],
+      [
+        0.02,
+        1000
+      ],
+      [
+        0.1,
+        2000
+      ]
+    ]
+  },
+  "layers": [
+    {
+      "layer_id": "SYN-L1",
+      "top_m": 0.0,
+      "bottom_m": 2.0,
+      "curve": {
+        "category": "assumed",
+        "source": "SYNTHETIC numerical fixture only",
+        "uncertainty": "Not field calibrated",
+        "applicability": "Synthetic verification",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0.005,
+            40
+          ],
+          [
+            0.02,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "layer_id": "SYN-L2",
+      "top_m": 2.0,
+      "bottom_m": 4.0,
+      "curve": {
+        "category": "assumed",
+        "source": "SYNTHETIC numerical fixture only",
+        "uncertainty": "Not field calibrated",
+        "applicability": "Synthetic verification",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0.005,
+            60
+          ],
+          [
+            0.02,
+            90
+          ]
+        ]
+      }
+    }
+  ],
+  "loads_kN": [
+    0,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700
+  ],
+  "assumptions": "Stationary soil, incremental head load, no body force; synthetic",
+  "settings": {
+    "mesh_m": 0.25,
+    "force_absolute_kN": 1e-06,
+    "force_relative": 1e-09,
+    "movement_m": 1e-10,
+    "max_iterations": 60
+  }
+}

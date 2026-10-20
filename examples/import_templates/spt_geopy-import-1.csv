@@ -1,0 +1,19 @@
+﻿#GEOPY_TEMPLATE,geopy-import-1,spt
+#INSTRUCTIONS,Definitions and SYNTHETIC examples are metadata. Enter actual rows after the final header.
+#FIELD,record_id,id,required,Unique dataset display ID. Corrections keep this ID.,SYNTHETIC example: SYN-SPT01-1
+#FIELD,borehole_id,id,required,Existing borehole display ID.,SYNTHETIC example: SYN-BH01
+#FIELD,test_id,id,required,Groups raw increments in one SPT test.,SYNTHETIC example: SYN-SPT01
+#FIELD,increment,integer,required,Positive increment sequence; not an N value.,SYNTHETIC example: 1
+#FIELD,depth,positive,required,"Recorded test depth, in length_unit.",SYNTHETIC example: 1.5
+#FIELD,penetration,positive,optional,Actual penetration in length_unit; required when measured/refusal.,SYNTHETIC example: 0.05
+#FIELD,blows,integer,optional,"Raw blow count, zero allowed; never synthesized from refusal.",SYNTHETIC example: 50
+#FIELD,status,status,required,"measured, refusal or not_tested; blank is distinct.",SYNTHETIC example: refusal
+#FIELD,hammer,text,required,Recorded hammer type/ID.,SYNTHETIC example: Synthetic hammer
+#FIELD,energy_value,positive,optional,Recorded energy only; no correction performed.,SYNTHETIC example: 
+#FIELD,energy_unit,text,optional,percent or fraction; explicit if energy_value exists.,SYNTHETIC example: 
+#FIELD,rod_length,positive,optional,Recorded rod length in length_unit.,SYNTHETIC example: 3
+#FIELD,borehole_diameter,positive,optional,Recorded hole diameter in length_unit.,SYNTHETIC example: 0.15
+#FIELD,sampler,text,required,Recorded sampler configuration.,SYNTHETIC example: Synthetic sampler
+#FIELD,refusal_note,text,optional,Required for refusal; preserve criterion/evidence as text.,"SYNTHETIC example: SYNTHETIC recorded refusal, no inferred N"
+#FIELD,length_unit,unit,optional,"m, mm or ft; blank uses confirmed batch unit.",SYNTHETIC example: m
+record_id,borehole_id,test_id,increment,depth,penetration,blows,status,hammer,energy_value,energy_unit,rod_length,borehole_diameter,sampler,refusal_note,length_unit

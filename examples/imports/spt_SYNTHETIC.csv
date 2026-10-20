@@ -1,0 +1,2 @@
+﻿record_id,borehole_id,test_id,increment,depth,penetration,blows,status,hammer,energy_value,energy_unit,rod_length,borehole_diameter,sampler,refusal_note,length_unit
+SYN-SPT01-1,SYN-BH01,SYN-SPT01,1,1.5,0.05,50,refusal,Synthetic hammer,,,3,0.15,Synthetic sampler,"SYNTHETIC recorded refusal, no inferred N",m

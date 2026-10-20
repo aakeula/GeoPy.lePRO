@@ -1,0 +1,13 @@
+﻿#GEOPY_TEMPLATE,geopy-import-1,groundwater
+#INSTRUCTIONS,Definitions and SYNTHETIC examples are metadata. Enter actual rows after the final header.
+#FIELD,record_id,id,required,Unique dataset display ID. Corrections keep this ID.,SYNTHETIC example: SYN-GW01
+#FIELD,borehole_id,id,required,Existing borehole display ID.,SYNTHETIC example: SYN-BH01
+#FIELD,date,date,required,Observation date; time stored separately.,SYNTHETIC example: 2026-10-17
+#FIELD,time,time,optional,"24-hour HH:MM[:SS], interpreted in recorded timezone.",SYNTHETIC example: 12:00
+#FIELD,timezone,text,required,"Recorded observation timezone, e.g. Africa/Lagos.",SYNTHETIC example: Africa/Lagos
+#FIELD,depth,number,optional,Water depth from measurement reference; negative artesian values allowed.,SYNTHETIC example: 1.2
+#FIELD,status,status,required,measured or not_tested; refusal retained if explicitly recorded.,SYNTHETIC example: measured
+#FIELD,measurement_reference,text,required,e.g. top of casing; must be explicitly recorded.,SYNTHETIC example: Synthetic casing top
+#FIELD,reference_level,number,required,Measurement reference elevation in confirmed datum.,SYNTHETIC example: 10.2
+#FIELD,length_unit,unit,optional,"m, mm or ft; blank uses confirmed batch unit.",SYNTHETIC example: m
+record_id,borehole_id,date,time,timezone,depth,status,measurement_reference,reference_level,length_unit

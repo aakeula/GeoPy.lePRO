@@ -1,0 +1,118 @@
+{
+  "name": "SYNTHETIC circular section",
+  "scope": "circular_rc_static_uniaxial",
+  "units": "m_kN_kPa",
+  "diameter_m": 1.0,
+  "geometry_source": "SYNTHETIC geometry",
+  "concrete": {
+    "model": "elastic_perfectly_plastic",
+    "category": "assumed",
+    "source": "SYNTHETIC analytical fixture; not a code design value",
+    "uncertainty": "Artificial; physical variability not assessed",
+    "applicability": "Numerical mechanics demonstration only",
+    "E_kPa": 20000000.0,
+    "plateau_kPa": 20000.0,
+    "limit_strain": 0.002
+  },
+  "steel": {
+    "model": "elastic_perfectly_plastic",
+    "category": "assumed",
+    "source": "SYNTHETIC analytical fixture; not a code design value",
+    "uncertainty": "Artificial; physical variability not assessed",
+    "applicability": "Numerical mechanics demonstration only",
+    "E_kPa": 200000000.0,
+    "plateau_kPa": 200000.0,
+    "limit_strain": 0.01
+  },
+  "bars": [
+    {
+      "id": "B1",
+      "x_m": 0.3,
+      "y_m": 0.0,
+      "diameter_m": 0.02
+    },
+    {
+      "id": "B2",
+      "x_m": -0.3,
+      "y_m": 0.0,
+      "diameter_m": 0.02
+    },
+    {
+      "id": "B3",
+      "x_m": 0.0,
+      "y_m": 0.3,
+      "diameter_m": 0.02
+    },
+    {
+      "id": "B4",
+      "x_m": 0.0,
+      "y_m": -0.3,
+      "diameter_m": 0.02
+    }
+  ],
+  "settings": {
+    "edge_subdivisions": 12,
+    "max_iterations": 200,
+    "optimizer_tolerance": 1e-14,
+    "N_tolerance_kN": 0.0001,
+    "M_tolerance_kNm": 1e-05
+  },
+  "actions": [
+    {
+      "id": "SYN action",
+      "axes": "right_handed_z_down_bending_x",
+      "factoring_state": "already_factored",
+      "source_eccentricities_complete": true,
+      "included_eccentricity_ids": [],
+      "source_reference": {
+        "id": "SYN section centroid",
+        "system": "SYN local",
+        "x": 0.0,
+        "y": 0.0,
+        "unit": "m"
+      },
+      "target_reference": {
+        "id": "SYN section centroid",
+        "system": "SYN local",
+        "x": 0.0,
+        "y": 0.0,
+        "unit": "m"
+      },
+      "eccentricity_additions": [],
+      "components": [
+        {
+          "id": "SYN supplied pair",
+          "N": 7967.078969503715,
+          "M": 0.0,
+          "force_unit": "kN",
+          "moment_unit": "kN m",
+          "source": "SYN analytical uniform compression",
+          "bending_source": "Explicit SYN symmetry assumption"
+        }
+      ]
+    }
+  ],
+  "source_links": [],
+  "section_reference": {
+    "id": "SYN section centroid",
+    "system": "SYN local",
+    "x": 0.0,
+    "y": 0.0,
+    "unit": "m"
+  },
+  "evidence_ids": [],
+  "basis": {
+    "profile_id": "EC2-intended-unadopted",
+    "profile_version": "1",
+    "standards_family": "Eurocode 2",
+    "edition": null,
+    "national_annex": null,
+    "project_provisions": null,
+    "licensed_copy_location": null,
+    "reviewer": null,
+    "status": "draft",
+    "code_specific_verification": "blocked pending approved basis"
+  },
+  "assessment_kind": "design_section",
+  "original_analysis": null
+}

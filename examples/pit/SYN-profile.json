@@ -1,0 +1,66 @@
+{
+  "name": "SYN explicit pulse-echo pipeline",
+  "setup_key": "REPLACE_WITH_SAVED_SETUP_KEY",
+  "quality_acknowledgement": "SYNTHETIC findings reviewed; no site acceptance inferred",
+  "selected_impacts": [
+    "SYN-I1",
+    "SYN-I2"
+  ],
+  "exclusions": {},
+  "per_impact": {
+    "SYN-I1": {
+      "time_zero_sample": 20,
+      "baseline": {
+        "method": "mean",
+        "window": [
+          0,
+          10
+        ]
+      },
+      "integration": {
+        "method": "not_applicable"
+      },
+      "filter": {
+        "type": "lowpass",
+        "order": 2,
+        "cutoff_Hz": [
+          1000.0
+        ],
+        "pad_samples": 16
+      },
+      "amplification": {
+        "enabled": true,
+        "alpha_per_s": 20.0,
+        "start_s": 0.0,
+        "max_gain": 5.0
+      }
+    },
+    "SYN-I2": {
+      "time_zero_sample": 20,
+      "baseline": {
+        "method": "mean",
+        "window": [
+          0,
+          10
+        ]
+      },
+      "integration": {
+        "method": "not_applicable"
+      },
+      "filter": {
+        "type": "lowpass",
+        "order": 2,
+        "cutoff_Hz": [
+          1000.0
+        ],
+        "pad_samples": 16
+      },
+      "amplification": {
+        "enabled": true,
+        "alpha_per_s": 20.0,
+        "start_s": 0.0,
+        "max_gain": 5.0
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "label": "SYNTHETIC NUMERICAL VERIFICATION ONLY; no field validation",
+  "method_id": "elastic-group-interaction/1",
+  "method_version": "1",
+  "cases": [
+    {"id": "square_movement", "expected": 0.016, "unit": "m", "absolute_tolerance": 1e-10, "relative_tolerance": 0,
+     "origin": "independent analytical derivation", "source_reference": "Elastic_Group_Interaction_v1:100/10000*(1+3*0.2)", "independence_explanation": "Direct scalar hand balance declared before running the matrix kernel"},
+    {"id": "square_load", "expected": 100, "unit": "kN", "absolute_tolerance": 1e-7, "relative_tolerance": 0,
+     "origin": "independent analytical derivation", "source_reference": "Symmetry and equilibrium:400/4", "independence_explanation": "Hand equilibrium, not a previous solver output"},
+    {"id": "eccentric_theta_x", "expected": 0.001, "unit": "rad", "absolute_tolerance": 1e-10, "relative_tolerance": 0,
+     "origin": "independent analytical derivation", "source_reference": "Independent springs:40/(10000*sum(Y^2)) with Y=+/-1", "independence_explanation": "Closed scalar moment balance, no matrix-solver expected generation"},
+    {"id": "published_movement", "expected": 0.042164, "unit": "m", "absolute_tolerance": 0.0001, "relative_tolerance": 0,
+     "origin": "published benchmark", "source_reference": "Poulos & Mattes1971 AppendixC:1.66inch*0.0254.https://geomechanics.org.au/wp-content/uploads/2026/01/G1_4.pdf", "independence_explanation": "Printed rounded mechanics example; driven piles/final settlement, NOT physical validation of immediate bored-pile response. Source force unit normalized to1kN"},
+    {"id": "published_corner_load", "expected": 57.4, "unit": "kN", "absolute_tolerance": 0.2, "relative_tolerance": 0,
+     "origin": "published benchmark", "source_reference": "Poulos & Mattes1971 AppendixC:P_A=57.4 in normalized source force units", "independence_explanation": "Published rounded result; printed coefficients cause rounding discrepancy, predeclared0.2tolerance. Not field evidence"},
+    {"id": "published_middle_load", "expected": 35.2, "unit": "kN", "absolute_tolerance": 0.2, "relative_tolerance": 0,
+     "origin": "published benchmark", "source_reference": "Poulos & Mattes1971 AppendixC:P_B=35.2 in normalized source force units", "independence_explanation": "Published rounded result independent of tested kernel. No calibration. Not physical validation of this scope"}
+  ]
+}

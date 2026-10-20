@@ -1,0 +1,40 @@
+{
+  "label": "SYNTHETIC independent arithmetic fixture; not field validation or an approved review",
+  "method_id": "spt-explicit-v1",
+  "method_version": "1",
+  "scope": "Three complete 150 mm increments; explicitly supplied energy and correction factors",
+  "exclusions": ["Refusal", "Incomplete penetration", "Overburden normalization", "Test standard compliance", "Field accuracy claims"],
+  "equations": ["N=b2+b3", "CE=ER_fraction/0.60", "N60=N*CE*CB*CR*CS"],
+  "references": ["Existing Investigation_v1.md; FHWA-IF-03-017 (2003) eq3.1 and GEC6 eq4-1"],
+  "adopted_standards": "Not a test-standard adoption. Synthetic arithmetic of explicit supplied factors only.",
+  "validation_requirements": ["Independent review of applicability, equations, units and tolerances", "Evidence of factor and energy provenance for intended use"],
+  "benchmarks": [{
+    "id": "SYN-N60-40",
+    "inputs": {
+      "drive_convention": "3x150mm",
+      "increments": [
+        {"increment": 1, "status": "measured", "penetration": 150, "length_unit": "mm", "blows": 8},
+        {"increment": 2, "status": "measured", "penetration": 150, "length_unit": "mm", "blows": 14},
+        {"increment": 3, "status": "measured", "penetration": 150, "length_unit": "mm", "blows": 16}
+      ],
+      "energy_value": 80,
+      "energy_unit": "percent",
+      "energy_source": "SYNTHETIC explicit fixture; not a measured efficiency",
+      "factors": {
+        "CB": {"value": 1, "source": "SYN fixture", "assumption": "Explicit unit factor"},
+        "CR": {"value": 1, "source": "SYN fixture", "assumption": "Explicit unit factor"},
+        "CS": {"value": 1, "source": "SYN fixture", "assumption": "Explicit unit factor"}
+      }
+    },
+    "expected": 40,
+    "unit": "blows/0.30m",
+    "origin": "independent analytical derivation",
+    "source_reference": "Exact rational hand balance: (14+16)*(80/100)/(60/100)=30*4/3=40. Expected value fixed without executing GeoPy.lePRO.",
+    "independence_explanation": "Expected constant derived by rational arithmetic from stated equation; not copied from tested code output. No external reviewer or physical validation is claimed.",
+    "generated_by_tested_implementation": false,
+    "source_evidence_id": "REPLACE_WITH_MANAGED_ATTACHMENT_ID",
+    "absolute_tolerance": 1e-9,
+    "relative_tolerance": 0
+  }],
+  "evidence_ids": ["REPLACE_WITH_MANAGED_ATTACHMENT_ID"]
+}

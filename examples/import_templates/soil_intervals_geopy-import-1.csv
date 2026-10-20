@@ -1,0 +1,9 @@
+﻿#GEOPY_TEMPLATE,geopy-import-1,soil_intervals
+#INSTRUCTIONS,Definitions and SYNTHETIC examples are metadata. Enter actual rows after the final header.
+#FIELD,record_id,id,required,Unique dataset display ID. Corrections keep this ID.,SYNTHETIC example: SYN-I01
+#FIELD,borehole_id,id,required,Existing borehole display ID.,SYNTHETIC example: SYN-BH01
+#FIELD,top_depth,positive,required,"Top depth below ground, in length_unit; zero allowed.",SYNTHETIC example: 0
+#FIELD,bottom_depth,positive,required,Bottom depth below ground; must exceed top_depth.,SYNTHETIC example: 1.5
+#FIELD,description,text,required,Original description; no inferred parameters.,SYNTHETIC example: SYNTHETIC description only
+#FIELD,length_unit,unit,optional,"m, mm or ft; blank uses confirmed batch unit.",SYNTHETIC example: m
+record_id,borehole_id,top_depth,bottom_depth,description,length_unit

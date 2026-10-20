@@ -1,0 +1,2 @@
+﻿record_id,borehole_id,date,time,timezone,depth,status,measurement_reference,reference_level,length_unit
+SYN-GW01,SYN-BH01,2026-10-17,12:00,Africa/Lagos,1.2,measured,Synthetic casing top,10.2,m

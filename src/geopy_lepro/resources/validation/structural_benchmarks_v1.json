@@ -1,0 +1,82 @@
+{
+  "label": "SYNTHETIC analytical software verification only; no independent engineering acceptance",
+  "method_id": "circular-explicit-strain-section/1",
+  "method_version": "1",
+  "cases": [
+    {
+      "origin": "independent analytical derivation",
+      "independence_explanation": "Closed-form circular integrals and bar force balance; expected constants declared before kernel evaluation; no field validation",
+      "source_reference": "Structural_Sections_v1.md analytical fixture",
+      "absolute_tolerance": 1e-07,
+      "relative_tolerance": 1e-10,
+      "id": "elastic_uniform_N",
+      "strain_plane": [
+        0.0005,
+        0.0
+      ],
+      "output": "N_kN",
+      "expected": 7967.078969503715,
+      "unit": "kN"
+    },
+    {
+      "origin": "independent analytical derivation",
+      "independence_explanation": "Closed-form circular integrals and bar force balance; expected constants declared before kernel evaluation; no field validation",
+      "source_reference": "Structural_Sections_v1.md analytical fixture",
+      "absolute_tolerance": 1e-07,
+      "relative_tolerance": 1e-10,
+      "id": "plateau_uniform_N",
+      "strain_plane": [
+        0.002,
+        0.0
+      ],
+      "output": "N_kN",
+      "expected": 15934.15793900743,
+      "unit": "kN"
+    },
+    {
+      "origin": "independent analytical derivation",
+      "independence_explanation": "Closed-form circular integrals and bar force balance; expected constants declared before kernel evaluation; no field validation",
+      "source_reference": "Structural_Sections_v1.md analytical fixture",
+      "absolute_tolerance": 1e-07,
+      "relative_tolerance": 1e-10,
+      "id": "half_compression_N",
+      "strain_plane": [
+        0.0,
+        0.001
+      ],
+      "output": "N_kN",
+      "expected": 1664.755044407846,
+      "unit": "kN"
+    },
+    {
+      "origin": "independent analytical derivation",
+      "independence_explanation": "Closed-form circular integrals and bar force balance; expected constants declared before kernel evaluation; no field validation",
+      "source_reference": "Structural_Sections_v1.md analytical fixture",
+      "absolute_tolerance": 1e-07,
+      "relative_tolerance": 1e-10,
+      "id": "half_compression_M",
+      "strain_plane": [
+        0.0,
+        0.001
+      ],
+      "output": "Mx_kNm",
+      "expected": 501.6177848394169,
+      "unit": "kN m"
+    },
+    {
+      "origin": "independent analytical derivation",
+      "independence_explanation": "Closed-form circular integrals and bar force balance; expected constants declared before kernel evaluation; no field validation",
+      "source_reference": "Structural_Sections_v1.md analytical fixture",
+      "absolute_tolerance": 1e-07,
+      "relative_tolerance": 1e-10,
+      "id": "reverse_bending_M",
+      "strain_plane": [
+        0.0,
+        -0.001
+      ],
+      "output": "Mx_kNm",
+      "expected": -501.6177848394169,
+      "unit": "kN m"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geopy-lepro"
+version = "0.11.4.dev1"
+description = "GeoPy.lePRO offline Windows project records and traceable data imports"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["PySide6==6.10.2", "numpy==2.3.5", "scipy==1.16.3", "reportlab==4.4.9", "openpyxl==3.1.5", "defusedxml==0.7.1", "tzdata==2025.2", "matplotlib==3.10.8"]
+
+[project.optional-dependencies]
+dev = ["PyInstaller==6.19.0", "pytest==9.0.2", "pypdf==6.10.0", "ruff==0.15.1"]
+
+[project.gui-scripts]
+geopy-lepro = "geopy_lepro.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+geopy_lepro = ["resources/import_templates/*.xlsx", "resources/*.ico", "resources/validation/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

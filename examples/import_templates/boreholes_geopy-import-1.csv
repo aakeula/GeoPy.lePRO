@@ -1,0 +1,11 @@
+﻿#GEOPY_TEMPLATE,geopy-import-1,boreholes
+#INSTRUCTIONS,Definitions and SYNTHETIC examples are metadata. Enter actual rows after the final header.
+#FIELD,record_id,id,required,Unique dataset display ID. Corrections keep this ID.,SYNTHETIC example: SYN-BH01
+#FIELD,easting,number,required,"Recorded easting, in length_unit.",SYNTHETIC example: 100
+#FIELD,northing,number,required,"Recorded northing, in length_unit.",SYNTHETIC example: 200
+#FIELD,level,number,required,"Recorded elevation, in length_unit and confirmed vertical datum.",SYNTHETIC example: 10
+#FIELD,date,date,required,Drilling date; ISO YYYY-MM-DD recommended.,SYNTHETIC example: 2026-10-17
+#FIELD,method,text,required,Recorded investigation/drilling method.,SYNTHETIC example: Synthetic drilling
+#FIELD,logger,text,optional,Recorded logger attribution.,SYNTHETIC example: Synthetic logger
+#FIELD,length_unit,unit,optional,"m, mm or ft; blank uses confirmed batch unit.",SYNTHETIC example: m
+record_id,easting,northing,level,date,method,logger,length_unit

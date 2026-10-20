@@ -1,0 +1,26 @@
+{
+  "acceleration_linear": {
+    "equation": "v=0.2+2t+1.5t^2",
+    "max_absolute_error_m_s": 5.551115123125783e-17,
+    "predeclared_tolerance_m_s": 1e-12
+  },
+  "baseline_linear": {
+    "expected_coefficients": [
+      2,
+      3
+    ],
+    "actual_coefficients": [
+      2.0000000000000004,
+      2.999999999999981
+    ],
+    "max_absolute_error": 1.7763568394002505e-15,
+    "predeclared_tolerance": 1e-10
+  },
+  "field_validation": "NOT PROVIDED; specialist PENDING",
+  "filter_frequency_response": {
+    "expected_central_amplitude": 0.5,
+    "actual_central_amplitude": 0.5000000000000052,
+    "predeclared_absolute_tolerance": 0.01,
+    "qualification": "Forward-backward magnitude squared, excluding boundary samples"
+  }
+}

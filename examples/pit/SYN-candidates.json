@@ -1,0 +1,31 @@
+{
+  "wave_speed": {
+    "nominal_m_s": 4000.0,
+    "lower_m_s": 3600.0,
+    "upper_m_s": 4400.0,
+    "source": "SYNTHETIC assumption only",
+    "category": "assumed"
+  },
+  "timing_uncertainty_s": 0.0001,
+  "reflections": [
+    {
+      "impact_id": "SYN-I1",
+      "sample": 70,
+      "note": "Known synthetic pulse; unidentified candidate in application"
+    }
+  ],
+  "unobservable_intervals": [
+    {
+      "impact_id": "SYN-I1",
+      "start_s": 0.0,
+      "end_s": 0.0005,
+      "reason": "SYN input-pulse/head zone"
+    },
+    {
+      "impact_id": "SYN-I2",
+      "start_s": 0.0,
+      "end_s": 0.0005,
+      "reason": "SYN input-pulse/head zone"
+    }
+  ]
+}

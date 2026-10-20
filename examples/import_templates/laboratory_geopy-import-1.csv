@@ -1,0 +1,11 @@
+﻿#GEOPY_TEMPLATE,geopy-import-1,laboratory
+#INSTRUCTIONS,Definitions and SYNTHETIC examples are metadata. Enter actual rows after the final header.
+#FIELD,record_id,id,required,Unique dataset display ID. Corrections keep this ID.,SYNTHETIC example: SYN-L01
+#FIELD,sample_id,id,required,Existing sample display ID.,SYNTHETIC example: SYN-S01
+#FIELD,test,text,required,Recorded test designation/name.,SYNTHETIC example: Synthetic water content
+#FIELD,value,result,optional,Numeric result or blank; status must describe availability.,SYNTHETIC example: 12
+#FIELD,result_unit,text,required,"Explicit result unit: %, kPa, MPa, kN/m3, kg/m3, mm or 1.",SYNTHETIC example: %
+#FIELD,status,status,required,"measured, refusal or not_tested.",SYNTHETIC example: measured
+#FIELD,date,date,required,Test date.,SYNTHETIC example: 2026-10-17
+#FIELD,method_reference,text,required,"Recorded method/edition reference, not a compliance claim.","SYNTHETIC example: Synthetic demonstration, no validated method"
+record_id,sample_id,test,value,result_unit,status,date,method_reference

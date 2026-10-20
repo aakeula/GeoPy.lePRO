@@ -1,0 +1,2 @@
+﻿record_id,sample_id,test,value,result_unit,status,date,method_reference
+SYN-L01,SYN-S01,Synthetic water content,12,%,measured,2026-10-17,"Synthetic demonstration, no validated method"

@@ -1,0 +1,12 @@
+﻿#GEOPY_TEMPLATE,geopy-import-1,survey_piles
+#INSTRUCTIONS,Definitions and SYNTHETIC examples are metadata. Enter actual rows after the final header.
+#FIELD,record_id,id,required,Unique dataset display ID. Corrections keep this ID.,SYNTHETIC example: SYN-SUR01
+#FIELD,pile_id,id,required,Existing DESIGN pile display ID; surveyed record remains separate.,SYNTHETIC example: SYN-P01
+#FIELD,easting,number,required,"Recorded easting, in length_unit.",SYNTHETIC example: 110.01
+#FIELD,northing,number,required,"Recorded northing, in length_unit.",SYNTHETIC example: 210.02
+#FIELD,level,number,required,"Recorded elevation, in length_unit and confirmed vertical datum.",SYNTHETIC example: 10.01
+#FIELD,date,date,required,Survey date.,SYNTHETIC example: 2026-10-17
+#FIELD,survey_reference,text,required,Survey benchmark/control and measurement reference.,SYNTHETIC example: Synthetic control point
+#FIELD,uncertainty,positive,optional,Recorded positional uncertainty in length_unit.,SYNTHETIC example: 0.005
+#FIELD,length_unit,unit,optional,"m, mm or ft; blank uses confirmed batch unit.",SYNTHETIC example: m
+record_id,pile_id,easting,northing,level,date,survey_reference,uncertainty,length_unit

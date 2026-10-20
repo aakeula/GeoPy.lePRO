@@ -1,0 +1,11 @@
+﻿#GEOPY_TEMPLATE,geopy-import-1,design_piles
+#INSTRUCTIONS,Definitions and SYNTHETIC examples are metadata. Enter actual rows after the final header.
+#FIELD,record_id,id,required,Unique dataset display ID. Corrections keep this ID.,SYNTHETIC example: SYN-P01
+#FIELD,easting,number,required,"Recorded easting, in length_unit.",SYNTHETIC example: 110
+#FIELD,northing,number,required,"Recorded northing, in length_unit.",SYNTHETIC example: 210
+#FIELD,level,number,required,"Recorded elevation, in length_unit and confirmed vertical datum.",SYNTHETIC example: 10
+#FIELD,diameter,positive,required,Recorded circular geometry only; >0 in length_unit.,SYNTHETIC example: 0.6
+#FIELD,toe_level,number,required,Design toe elevation in confirmed datum; below level.,SYNTHETIC example: -10
+#FIELD,pile_type,text,required,Recorded pile type; no solver enabled.,SYNTHETIC example: Synthetic bored circular
+#FIELD,length_unit,unit,optional,"m, mm or ft; blank uses confirmed batch unit.",SYNTHETIC example: m
+record_id,easting,northing,level,diameter,toe_level,pile_type,length_unit
