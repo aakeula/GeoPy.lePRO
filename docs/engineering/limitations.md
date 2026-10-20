@@ -1,5 +1,37 @@
 # Implementation limitations
 
+## Current Prompt11E supplement /0.11.5.dev1
+
+Offline manual/CSV/XLSX scalar observation registers, experimental differences/
+interval rates/exact-time comparisons, versioned baselines/thresholds, explicit
+events/responses and snapshot reports are implemented. See Monitoring_Workflow.md
+and Monitoring_Movements_v1.md. Historical monitoring-unavailable wording below
+belongs to earlier stages. No monitoring result establishes capacity, structural
+adequacy or automatic serviceability acceptance.
+
+No continuous sensors, external notifications, cloud or closed-app monitoring.
+Automatic evaluation is opt-in while the Monitoring workspace is open. No time
+interpolation, network adjustment, physical uncertainty propagation, vendor adapters,
+temperature compensation or instrument/benchmark stability inference. Location
+metadata and declared cap/structure IDs are attributed, not surveyed/cap-designed
+by this module. Scalars need exact units; US survey feet are unsupported.
+Schedule processing is limited to2000slots per point/run; plot exports to four
+quantity/unit/sign groups. Large registers lack pagination. JSON setup and response
+editors need training. Raw/import originals and historical revisions remain available.
+
+Missing observations never become zero. Suspect/invalid/missing readings have no
+movement result and interrupt interval rates. Differential acquisition and baseline
+epochs must match exactly. New series cannot silently inherit old baselines.
+Unreviewed thresholds and unverified calibration/benchmark assumptions are visible.
+No event closes automatically; acknowledgement is not a disposition.
+
+All numerical use remains experimental pending genuine independent review and
+permitted representative field evidence. Live preliminary execution needs a current
+passing validation package and explicit acknowledgement. Formal engineering release,
+clean Windows qualification, physical high-DPI/assistive/manual-operator testing,
+signing and distribution licensing remain pending.11D code-specific EC2 gates are
+unchanged. Actual checks are recorded in Prompt_11E_Verification.md.
+
 Scope: Prompts 1ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“4, bootstrap/deployment proof and desktop interface shell. The product name is
 GeoPy.lePRO and the import package is `geopy_lepro`.
 

@@ -44,7 +44,8 @@ class InvestigationPersistence:
                 "SELECT key FROM records WHERE kind LIKE 'ground:%' OR kind "
                 "LIKE 'design:%' OR kind LIKE 'construction:%' OR kind LIKE 'static:%' "
                 "OR kind LIKE 'qa:%' OR kind LIKE 'settlement:%' "
-                "OR kind LIKE 'group:%' OR kind LIKE 'pit:%' OR kind LIKE 'structural:%'"
+                "OR kind LIKE 'group:%' OR kind LIKE 'pit:%' OR kind LIKE 'structural:%' "
+                "OR kind LIKE 'monitor:%'"
             ).fetchall():
                 record = self._read(row[0])
                 if record.key == key or record.freshness == "stale":

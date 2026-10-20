@@ -31,7 +31,11 @@ def available_formats(activity):
     result = details.get("result", {})
     record = details.get("record", {})
     meaningful = False
-    if activity.module == "quality":
+    if activity.module == "monitoring":
+        meaningful = any(
+            r.get("value") is not None for r in record.get("result", {}).get("rows", [])
+        )
+    elif activity.module == "quality":
         plans = (
             [result["plan"]]
             if result.get("plan")

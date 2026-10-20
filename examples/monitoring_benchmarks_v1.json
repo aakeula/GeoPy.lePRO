@@ -1,0 +1,9 @@
+{
+  "label": "SYNTHETIC HAND-ALGEBRA VERIFICATION ONLY; not field validation",
+  "method_id": "monitoring-differences/1",
+  "version": "1",
+  "origin": "Independently specified subtraction and elapsed-time arithmetic in Monitoring_Movements_v1.md before implementation",
+  "tolerance_m": 1e-12,
+  "tolerance_m_per_day": 1e-12,
+  "expected": {"A_change_m": 0.006, "A_first_rate_m_per_day": 0.003, "B_change_m": 0.002, "A_minus_B_m": 0.004, "A_second_rate_m_per_day": 0.002, "groundwater_change_m": -0.25}
+}

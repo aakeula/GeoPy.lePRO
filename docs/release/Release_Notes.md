@@ -1,5 +1,21 @@
 # GeoPy.lePRO 0.10.0.dev1 — SYNTHETIC demonstration
 
+## Current supplement:0.11.5.dev1 /20 October2026
+
+Prompt11E adds offline monitoring points/instruments, manual and CSV/XLSX readings,
+versioned baselines, experimental exact-time movement/rate/differential arithmetic,
+project-defined provisional/reviewed limits, missing/quality/exceedance events,
+attributed response/closure history, immutable activities and PDF/CSV/XLSX/PNG/SVG
+reports. Use the Monitoring workspace and `docs/user/Monitoring_Workflow.md`.
+Replacements/recalibrations/reference changes start distinct series; corrections and
+configuration changes preserve history and stale dependent outputs. No sensors,
+closed-app monitoring, external messages, universal limits or structural inference.
+
+No earlier capacity equations or code approvals are changed.11D's EC2 edition/annex/
+licensed basis/reviewer remain pending. Engineering validation, clean Windows/manual
+qualification, signing and distribution rights are still release gates. See the
+current verification record; earlier notes below remain historical.
+
 19 October 2026. This unsigned build is a demonstration, not an engineering-review
 release or a production release. Independent named engineering review and validation
 are pending. Numerical workflows are restricted to labelled synthetic projects.

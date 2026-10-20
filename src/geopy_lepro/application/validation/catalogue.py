@@ -6,6 +6,9 @@ from geopy_lepro.engineering.registry import investigation_methods, pile_methods
 def method_catalogue():
     records = list(investigation_methods()) + list(pile_methods())
     for identifier, scope, reference in (
+        ("monitoring-differences/1", "Offline scalar differences, exact-epoch differential "
+         "movement and explicit UTC interval rates; no adequacy inference",
+         "Monitoring_Movements_v1.md"),
         (
             "circular-explicit-strain-section/1",
             "Generic circular RC strain compatibility; no code acceptance",

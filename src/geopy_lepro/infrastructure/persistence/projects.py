@@ -37,6 +37,7 @@ from .files import WriterLease, atomic_json, digest, local_project_path
 from .groups import GroupPersistence
 from .imports import ImportPersistence
 from .investigation import InvestigationPersistence
+from .monitoring import MonitoringPersistence
 from .packages import check_cancel, restore_package, snapshot
 from .pit import PitPersistence
 from .quality import QualityPersistence
@@ -76,6 +77,7 @@ def now():
 
 
 class SQLiteProjectSession(
+    MonitoringPersistence,
     QualityPersistence,
     StaticPersistence,
     ConstructionPersistence,
@@ -214,6 +216,10 @@ class SQLiteProjectSession(
         )
 
     def _save(self, key, kind, payload, expected_revision, author, units):
+        if (kind.startswith("monitor:") or key.startswith("monitor:")) and not getattr(
+            self, "_monitor_batch", False
+        ):
+            raise ProjectError("Monitoring records require the monitoring application workflow")
         if key == "project" and any(
             not str(payload.get(field, "")).strip() for field in ("name", "code")
         ):
@@ -276,6 +282,7 @@ class SQLiteProjectSession(
                 )
             if not getattr(self, "_import_batch", False):
                 self._qa_invalidate(kind, key)
+            self._monitor_invalidate(kind, key)
             saved = self._read(key)
             self.db.execute(
                 "INSERT INTO revisions VALUES(?,?,?)",
@@ -822,6 +829,8 @@ class SQLiteProjectSession(
                     activity,
                     "As-built QA/QC / draft completion dossier"
                     if activity.module == "quality"
+                    else "Offline monitoring / movement and response activity"
+                    if activity.module == "monitoring"
                     else "Import activity summary"
                     if activity.module == "imports"
                     else "Static compression test / interpretation activity summary"

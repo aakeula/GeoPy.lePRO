@@ -109,6 +109,7 @@ def run_self_test(output: Path) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=f"{PRODUCT_NAME} bootstrap desktop")
     parser.add_argument("--self-test", type=Path, metavar="OUTPUT_DIRECTORY")
+    parser.add_argument("--monitoring-test", type=Path, metavar="OUTPUT_DIRECTORY")
     parser.add_argument("--shell-test", type=Path, metavar="OUTPUT_DIRECTORY")
     parser.add_argument("--storage-test", type=Path, metavar="OUTPUT_DIRECTORY")
     parser.add_argument("--import-test", type=Path, metavar="OUTPUT_DIRECTORY")
@@ -124,6 +125,9 @@ def main() -> int:
     parser.add_argument("--settlement-test", type=Path, metavar="OUTPUT_DIRECTORY")
     parser.add_argument("--release-test", type=Path, metavar="OUTPUT_DIRECTORY")
     args = parser.parse_args()
+    if args.monitoring_test:
+        from geopy_lepro.monitoring_proof import run
+        return run(args.monitoring_test.resolve())
     if args.validation_test:
         from geopy_lepro.validation_proof import run
 

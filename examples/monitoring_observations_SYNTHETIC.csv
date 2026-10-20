@@ -1,0 +1,4 @@
+#MON_TEMPLATE,monitoring-observations-1
+#MON_NOTE,SYNTHETIC VERIFICATION ONLY. Import after creating the labelled demo and manually entering SYN-A day7. Not field validation.
+point_id,series_id,timestamp,reading,unit,observer,source,quality,notes,reference_datum,attachment_ids
+SYN-B,SYN-series-B,2026-10-07T00:00:00Z,25,mm,SYN observer,SYNTHETIC hand arithmetic fixture,good,SYNTHETIC ONLY; no engineering acceptance,SYN benchmark,

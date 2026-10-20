@@ -1,4 +1,14 @@
-> Current development stage: **0.11.4.dev1**, Prompt11D's authorized generic circular
+> Current development stage: **0.11.5.dev1**, Prompt11E offline monitoring.
+> Open **Monitoring > Offline monitoring workspace**. See the
+> [complete monitoring cycle](docs/user/Monitoring_Workflow.md),
+> [method and benchmarks](docs/engineering/methods/Monitoring_Movements_v1.md)
+> and [verification record](docs/implementation/Prompt_11E_Verification.md).
+> Manual/CSV/XLSX observations, exact-epoch differences, rates, versioned thresholds,
+> response history and stored reports remain EXPERIMENTAL. No sensors, closed-app
+> monitoring, remote messaging or automatic engineering acceptance.
+> Independent review/field evidence and clean Windows qualification remain pending.
+
+> Previous development stage: **0.11.4.dev1**, Prompt11D's authorized generic circular
 > section-analysis workflow. Open **Foundation Design > Experimental RC sections**.
 > See the [workflow](docs/user/Structural_Section_Workflow.md),
 > [method specification](docs/engineering/methods/Structural_Sections_v1.md),

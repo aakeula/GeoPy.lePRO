@@ -1,5 +1,40 @@
 # Bootstrap architecture decisions
 
+## Prompt11E /20 October2026 — offline monitoring
+
+Version0.11.5.dev1 adds domain input contracts, pure `geomonitor_py.movements`,
+application orchestration/file ports, a SQLite mixin and native Monitoring workspace.
+It reuses schema2 records/revisions/attachments/activities: no destructive migration
+or new schema is necessary. The protected monitor namespace rejects generic draft
+writes. Batch imports and event/result commits are transactional and cancellable.
+Existing capacity, structural equations and reporting providers are unchanged.
+
+Baseline/threshold/configuration revisions are explicit dependencies; new data and
+event responses conservatively stale older monitoring snapshots/reports. Historical
+event assessments retain their exact configuration and source revisions. Fingerprints
+deduplicate repeated assessment; local responses are append-only revisions. No
+return-to-normal auto-closure is implemented. Replacements/recalibration/references
+start a separate series with a new baseline/schedule; no interpolated joins.
+
+Application-time automatic evaluation is opt-in while the workspace is open. No
+service, network, sensor, email or cloud adapter is introduced. User-supplied
+thresholds have separate local review and remain provisional until that review.
+The numerical method uses the existing exact-build independent validation gate;
+software test success never supplies independent approval.11D's pending normative
+EC2 basis remains separate and unchanged.
+
+All setup, import, processing, response and review activities use the existing
+immutable ActivityRecord/report register and PDF/CSV/XLSX pipeline, plus grouped
+PNG/SVG where stored measurements exist. Rendering never reruns processing.
+Current JSON setup is explicit but requires training; generic in-memory registers
+and bounded schedule/figure limits remain documented performance limitations.
+
+Qualification exposed repeated global Qt style replacement inside application
+lookups during an active import wizard. `create_application` now initializes each
+QApplication once; subsequent calls retain its live style/palette. A style-identity
+regression and the20-test existing/monitoring UI sequence pass. This display-lifecycle
+fix changes no engineering equation, evidence gate or initial appearance.
+
 Status: Prompt 1 decisions, subject to the actual verification results recorded in
 the implementation evidence. The source PRD and architecture remain the target
 specifications; this file describes the bounded bootstrap decisions.

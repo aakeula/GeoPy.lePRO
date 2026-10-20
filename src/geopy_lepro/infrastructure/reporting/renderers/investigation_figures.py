@@ -172,7 +172,10 @@ def render_figure(request, report_id, generated_at, output, cancelled):
     if cancelled():
         raise ReportCancelled("Figure generation cancelled")
     with RENDER_LOCK:
-        if request.activity.module == "pit":
+        if request.activity.module == "monitoring":
+            from .monitoring_figures import monitoring_figure
+            figure = monitoring_figure(request.activity, report_id, generated_at)
+        elif request.activity.module == "pit":
             from .pit_figures import pit_figure
             figure=pit_figure(request.activity,report_id,generated_at)
         elif request.activity.module == "structural":

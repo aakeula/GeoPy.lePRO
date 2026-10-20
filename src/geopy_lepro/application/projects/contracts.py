@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from geopy_lepro.application.designs.service import DesignService
     from geopy_lepro.application.groups.service import GroupService
     from geopy_lepro.application.investigation.service import InvestigationService
+    from geopy_lepro.application.monitoring.service import MonitoringService
     from geopy_lepro.application.pit.service import PitService
     from geopy_lepro.application.settlement.service import SettlementService
     from geopy_lepro.application.static_tests.service import StaticTestService
@@ -60,6 +61,14 @@ class DraftRecord:
 class ProjectSession(Protocol):
     root: Path
     project_id: str
+
+    def monitoring(self) -> "MonitoringService": ...
+    def monitor_write(
+        self, entries: list[tuple], author: str, cancelled=lambda: False, review="draft"
+    ) -> tuple[DraftRecord, ...]: ...
+    def monitor_commit(
+        self, run: tuple, events: list[tuple], author: str, cancelled
+    ) -> DraftRecord: ...
 
     def read_record(self, key: str) -> DraftRecord | None: ...
     def save_record(

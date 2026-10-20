@@ -280,6 +280,8 @@ class BootstrapWindow(QMainWindow):
 
 def create_application(argv: list[str]) -> QApplication:
     app = QApplication.instance() or QApplication(argv)
+    if app.property("geopyConfigured"):
+        return app
     app.setApplicationName(PRODUCT_NAME)
     app.setOrganizationName(PRODUCT_NAME)
     app.setApplicationVersion(__version__)
@@ -302,4 +304,7 @@ def create_application(argv: list[str]) -> QApplication:
     for role in (QPalette.ColorRole.Text, QPalette.ColorRole.ButtonText):
         palette.setColor(QPalette.ColorGroup.Disabled, role, QColor("#84939c"))
     app.setPalette(palette)
+    # Replacing QStyle on every service/test event-loop lookup traverses all live
+    # widgets, including active charts/dialogs. Configure each QApplication once.
+    app.setProperty("geopyConfigured", True)
     return app

@@ -1,5 +1,28 @@
 # Independent-review framework — evidence and release assessment
 
+## Prompt11E monitoring extension,20 October2026
+
+Method `monitoring-differences/1`, version1 is experimental. Setup/import/reporting
+are available independently of11D's pending structural standard. Synthetic numerical
+checks and an offline desktop/frozen demonstration are software verification only.
+They do not create field validation, reviewer identity or independent approval.
+
+For genuine reviewed use provide an exact-build/version/scope package, independently
+established difference/rate/time-alignment/unit/threshold benchmarks and tolerances,
+actual verification logs, instrument/calibration/reference applicability evidence,
+permitted representative field observations and reference-stability evidence; a
+qualified independent reviewer's genuine identity, qualifications/registration where
+applicable, relationship/conflicts, evidence reviewed, findings/restrictions, dated
+decision/review document and local authority to register acceptance. Hashes prove
+integrity only. Calibration or synthetic examples are not independent field evidence.
+
+Project thresholds separately require their source, units, baseline/window, engineer,
+response and documented local review; numerical verification never approves limits.
+Live preliminary arithmetic still needs the existing current passing package and
+explicit acknowledgement. Unsupported conditions/failed verification remain blocked.
+Observed release checks and remaining clean-machine/manual/engineering requirements
+are in `docs/implementation/Prompt_11E_Verification.md`.
+
 ## Prompt11D numerical extension,19 October2026
 
 `circular-explicit-strain-section/1` joins the versioned method inventory for generic

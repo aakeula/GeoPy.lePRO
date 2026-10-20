@@ -18,6 +18,8 @@ node_modules/
 # Confidential evidence originals must stay outside source control.
 evidence_private/
 review_documents_private/
+observations_private/
+monitoring_data_private/
 
 # Local credentials and signing material are never application source.
 .env

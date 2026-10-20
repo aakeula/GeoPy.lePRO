@@ -58,12 +58,14 @@ class ActivityRenderer:
             "construction",
             "static_test",
             "quality",
+            "monitoring",
             "validation_reviews",
         }:
             from geopy_lepro.application.reports.construction_content import construction_tables
             from geopy_lepro.application.reports.design_content import design_tables
             from geopy_lepro.application.reports.group_content import group_tables
             from geopy_lepro.application.reports.investigation_content import investigation_tables
+            from geopy_lepro.application.reports.monitoring_content import monitoring_tables
             from geopy_lepro.application.reports.pit_content import pit_tables
             from geopy_lepro.application.reports.quality_content import quality_tables
             from geopy_lepro.application.reports.settlement_content import settlement_tables
@@ -72,7 +74,9 @@ class ActivityRenderer:
             from geopy_lepro.application.reports.validation_content import validation_tables
 
             tables = (
-                structural_tables(activity)
+                monitoring_tables(activity)
+                if activity.module == "monitoring"
+                else structural_tables(activity)
                 if activity.module == "structural"
                 else group_tables(activity)
                 if activity.module == "group"

@@ -196,3 +196,10 @@ def test_cancel_generation_returns_controls_without_registering_success(
     assert window.progress.isHidden()
     assert not window.report_root.exists()
     assert not warnings
+
+
+def test_application_reuse_preserves_active_widget_style(qapp):
+    style = qapp.style()
+    for _ in range(20):
+        assert create_application([]) is qapp
+        assert qapp.style() is style

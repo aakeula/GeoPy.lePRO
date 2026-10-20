@@ -682,6 +682,20 @@ class DurableShellWindow(ShellWindow):
 
             self._wire_reports(page.report_actions, f"draft:{route}")
 
+            if route == "monitoring":
+                from .monitoring_widgets import MonitoringWorkspace
+                page.workflow = MonitoringWorkspace(
+                    self.session, self.author, self._task, self._refresh_lists
+                )
+                scroll = QScrollArea()
+                scroll.setWidgetResizable(True)
+                scroll.setWidget(page.workflow)
+                page.tabs.insertTab(0, scroll, "Offline monitoring workspace")
+                page.tabs.setCurrentIndex(0)
+                for index in range(1, page.tabs.count()):
+                    page.tabs.setTabVisible(index, False)
+                page.report_actions.hide()
+
             if route in {"investigation", "design", "quality"}:
                 page.imported_panel = ImportedRecordsPanel(
                     self.session, self.author, route, self._refresh_lists
@@ -1193,6 +1207,16 @@ class DurableShellWindow(ShellWindow):
     def navigate(self, route, query=None):
 
         super().navigate(route, query)
+
+        if self.session and route == "monitoring":
+            self.inspector.hide()
+            self.entity_label.setText("Monitoring register")
+            self.breadcrumb.setText(
+                self.session.read_record("project").payload["name"] + " / Monitoring"
+            )
+            self.page_description.setText(
+                "Offline observation register, explicit movement processing and response history"
+            )
 
         if self.session and route in {"project", "reports", "audit"}:
             self.page_description.setText(
