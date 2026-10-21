@@ -51,6 +51,15 @@ def test_release_metadata_and_versioned_bundle_inputs():
     assert 'Frozen source mismatch; no installer may be issued' in build
 
 
+def test_launch_artwork_is_declared_for_wheel_and_windows_bundle():
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))
+    assert "resources/images/*.png" in project["tool"]["setuptools"]["package-data"]["geopy_lepro"]
+    spec = (ROOT / "packaging/windows/geopy_lepro.spec").read_text("utf-8")
+    assert '"geopy_lepro/resources/images"' in spec
+    artwork = ROOT / "src/geopy_lepro/resources/images/Launch_Screen_v3.png"
+    assert artwork.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+
 def test_public_deliverables_are_explicit_and_exclude_managed_projects():
     files = list(runpy.run_path(str(ROOT / "tools/prepare_release.py"))["public_files"]())
     assert files and any(p.suffix == ".xlsx" for p in files)

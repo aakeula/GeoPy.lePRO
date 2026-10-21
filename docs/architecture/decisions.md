@@ -531,3 +531,17 @@ package change; independent acceptance must be reassessed for the exact build/sc
 New regression cases cover absent/wrong/correct identity, while the same-project journey
 exercises bound prediction/static comparison and groundwater-to-report stale propagation.
 
+# Launch presentation (2026-10-21)
+
+Normal startup now composes a lightweight PySide6 splash before importing reporting,
+storage and the durable workspace. `desktop_startup.py` is a second, normal-GUI
+composition root called only after diagnostic dispatch. Non-Qt adapter preparation
+runs on a QThread; widget construction and display remain on the GUI thread. The
+controller uses queued stages and zero-delay event-loop scheduling, without a
+minimum splash duration. The original approved bitmap remains packaged evidence of
+the design; a Qt status panel covers its decorative loading area. Resource access
+uses `importlib.resources`, shared by source, wheel and frozen distribution.
+Startup logging stays in infrastructure and outside project activity/report data.
+See `docs/implementation/Launch_Screen.md` for raster/accessibility limits and
+verification. No engineering formulas, project formats or storage identities change.
+

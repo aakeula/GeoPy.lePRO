@@ -37,6 +37,7 @@ safe_suffixes = {
     ".iss",
     ".xlsx",
     ".ico",
+    ".png",
 }
 allowed_roots = {"src", "tests", "docs", "document", "examples", "packaging", "tools"}
 allowed_top = {
@@ -84,7 +85,7 @@ def audit():
                         )
                     if member.endswith(".xml"):
                         sources.append((member, book.read(member).decode("utf-8")))
-        elif p.suffix != ".ico":
+        elif p.suffix not in {".ico", ".png"}:
             try:
                 sources = [("", data.decode("utf-8-sig"))]
             except UnicodeDecodeError:

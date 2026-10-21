@@ -17,6 +17,8 @@ os.environ["PATH"] = os.pathsep.join(
 root = Path(SPECPATH).resolve().parents[1]
 datas = collect_data_files("reportlab")
 datas += [(str(root / "src/geopy_lepro/resources/app.ico"), "geopy_lepro/resources")]
+datas += [(str(path), "geopy_lepro/resources/images")
+          for path in (root / "src/geopy_lepro/resources/images").glob("*.png")]
 datas += collect_data_files("tzdata")
 datas += [(str(root / "src/geopy_lepro/resources/validation"), "geopy_lepro/resources/validation")]
 datas += [(str(path), "geopy_lepro/resources/import_templates")

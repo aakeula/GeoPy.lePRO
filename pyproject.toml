@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "geopy-lepro"
-version = "0.11.6.dev1"
+version = "0.11.6.dev2"
 description = "GeoPy.lePRO offline Windows project records and traceable data imports"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
@@ -20,7 +20,7 @@ geopy-lepro = "geopy_lepro.__main__:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-geopy_lepro = ["resources/import_templates/*.xlsx", "resources/*.ico", "resources/validation/*.json"]
+geopy_lepro = ["resources/import_templates/*.xlsx", "resources/*.ico", "resources/validation/*.json", "resources/images/*.png"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

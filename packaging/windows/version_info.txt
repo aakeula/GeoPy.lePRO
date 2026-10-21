@@ -4,9 +4,9 @@ VSVersionInfo(
   kids=[StringFileInfo([StringTable('040904B0', [
     StringStruct('CompanyName', 'GeoPy.lePRO'),
     StringStruct('FileDescription', 'GeoPy.lePRO SYNTHETIC demonstration build'),
-    StringStruct('FileVersion', '0.11.6.dev1'),
+    StringStruct('FileVersion', '0.11.6.dev2'),
     StringStruct('InternalName', 'geopy_lepro'),
     StringStruct('OriginalFilename', 'GeoPy.lePRO.exe'),
     StringStruct('ProductName', 'GeoPy.lePRO'),
-    StringStruct('ProductVersion', '0.11.6.dev1')])]),
+    StringStruct('ProductVersion', '0.11.6.dev2')])]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])])

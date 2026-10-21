@@ -109,6 +109,8 @@ def run_self_test(output: Path) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=f"{PRODUCT_NAME} bootstrap desktop")
     parser.add_argument("--self-test", type=Path, metavar="OUTPUT_DIRECTORY")
+    parser.add_argument("--startup-test", type=Path, metavar="OUTPUT_DIRECTORY",
+                        help="Explicit splash/handover proof; existing diagnostics bypass splash")
     parser.add_argument("--monitoring-test", type=Path, metavar="OUTPUT_DIRECTORY")
     parser.add_argument("--shell-test", type=Path, metavar="OUTPUT_DIRECTORY")
     parser.add_argument("--storage-test", type=Path, metavar="OUTPUT_DIRECTORY")
@@ -125,6 +127,10 @@ def main() -> int:
     parser.add_argument("--settlement-test", type=Path, metavar="OUTPUT_DIRECTORY")
     parser.add_argument("--release-test", type=Path, metavar="OUTPUT_DIRECTORY")
     args = parser.parse_args()
+    if args.startup_test:
+        from geopy_lepro.startup_proof import run
+
+        return run(args.startup_test.resolve())
     if args.monitoring_test:
         from geopy_lepro.monitoring_proof import run
 
@@ -182,27 +188,9 @@ def main() -> int:
     if args.self_test:
         return run_self_test(args.self_test.resolve())
 
-    from PySide6.QtCore import QStandardPaths
+    from geopy_lepro.desktop_startup import run_desktop
 
-    from geopy_lepro.infrastructure.persistence.projects import LocalProjectGateway
-    from geopy_lepro.infrastructure.reporting import create_report_service
-    from geopy_lepro.presentation.desktop.app import create_application
-    from geopy_lepro.presentation.desktop.durable_shell import DurableShellWindow
-
-    app = create_application([PRODUCT_NAME])
-    root = Path(QStandardPaths.writableLocation(QStandardPaths.AppLocalDataLocation))
-    root /= "bootstrap_reports"
-    service = create_report_service()
-    window = DurableShellWindow(
-        service,
-        root,
-        lambda cancelled: service.generate_bootstrap_report(
-            root, diagnostic_values(), cancelled=cancelled
-        ),
-        LocalProjectGateway(root.parent / "settings", service),
-    )
-    window.show()
-    return app.exec()
+    return run_desktop()
 
 
 def run_shell_test(output: Path) -> int:

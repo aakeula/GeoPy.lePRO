@@ -7,6 +7,8 @@ import sys
 from pathlib import Path
 from types import ModuleType
 
+import pytest
+
 
 def test_fresh_entrypoint_import_creates_no_gui_or_worker(tmp_path) -> None:
     source_root = str(Path(__file__).resolve().parents[2] / "src")
@@ -24,6 +26,7 @@ before = set(pathlib.Path.cwd().iterdir())
 import geopy_lepro
 import geopy_lepro.__main__
 import geopy_lepro.bootstrap
+import geopy_lepro.desktop_startup
 for prefix in ("PySide6", "PySide2", "PyQt5", "PyQt6", "numpy", "scipy", "reportlab"):
     assert not any(
         name == prefix or name.startswith(prefix + ".") for name in sys.modules
@@ -61,3 +64,40 @@ def test_entrypoint_runs_freeze_support_before_bootstrap(monkeypatch) -> None:
     monkeypatch.setitem(sys.modules, "geopy_lepro.bootstrap", bootstrap)
     assert entrypoint.main() == 7
     assert events == ["freeze_support", "bootstrap"]
+
+
+@pytest.mark.parametrize(
+    "flag,module,function",
+    [
+        ("self", "bootstrap", "run_self_test"),
+        ("shell", "bootstrap", "run_shell_test"),
+        ("storage", "bootstrap", "run_storage_test"),
+        ("import", "bootstrap", "run_import_test"),
+        ("investigation", "investigation_proof", "run"),
+        ("quality", "quality_proof", "run"),
+        ("static", "static_test_proof", "run"),
+        ("construction", "construction_proof", "run"),
+        ("pile", "pile_proof", "run"),
+        ("validation", "validation_proof", "run"),
+        ("pit", "pit_proof", "run"),
+        ("group", "group_proof", "run"),
+        ("structural", "structural_proof", "run"),
+        ("settlement", "settlement_proof", "run"),
+        ("release", "release_proof", "run"),
+        ("monitoring", "monitoring_proof", "run"),
+    ],
+)
+def test_existing_diagnostics_never_enter_desktop_startup(
+    monkeypatch, tmp_path, flag, module, function
+):
+    from geopy_lepro import bootstrap, desktop_startup
+
+    monkeypatch.setattr(desktop_startup, "run_desktop", lambda: pytest.fail("Unwanted splash"))
+    if module == "bootstrap":
+        monkeypatch.setattr(bootstrap, function, lambda output: 17)
+    else:
+        proof = ModuleType(f"geopy_lepro.{module}")
+        setattr(proof, function, lambda output: 17)
+        monkeypatch.setitem(sys.modules, proof.__name__, proof)
+    monkeypatch.setattr(sys, "argv", ["geopy_lepro", f"--{flag}-test", str(tmp_path)])
+    assert bootstrap.main() == 17

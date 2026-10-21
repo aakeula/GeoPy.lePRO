@@ -1,6 +1,7 @@
 # GeoPy.lePRO
 
-Version **0.11.6.dev1** — Prompt 11F integration and Windows qualification.
+Version **0.11.6.dev2** — launch-screen update. Prompt 11F's **dev1** qualification
+remains historical; see [current launch checks](docs/implementation/Launch_Screen.md).
 Classification: **DEMONSTRATION / DEVELOPMENT**, unsigned. No independent engineering
 acceptance or clean-machine qualification is claimed. Python package: `geopy_lepro`.
 
@@ -74,3 +75,11 @@ See [method/review register](docs/release/Engineering_Validation_Register.md),
 [limitations](docs/engineering/limitations.md) and [acceptance matrix](docs/release/Acceptance_Matrix.md).
 No automatic foundation certification. No application distribution license has been
 selected; third-party notices do not settle Qt source/offer/relink or other obligations.
+# Launch-screen update — 0.11.6.dev2
+
+Normal desktop launch now shows the approved **Geo.pylePRO by akeula** artwork with
+real startup-stage text and indeterminate progress. Run
+`.\.venv\Scripts\python.exe -m geopy_lepro` from the repository root. Existing
+diagnostic modes bypass the splash. See [launch verification and visual limits](docs/implementation/Launch_Screen.md).
+The previous 0.11.6.dev1 release qualification below remains historical evidence;
+this presentation update does not grant engineering approval.

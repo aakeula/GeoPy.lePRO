@@ -334,3 +334,12 @@ disk exhaustion/power loss and full interactive PRD performance workload remain 
 Use short local paths; historical long-path failure is not silently declared fixed.
 Unsigned local artifacts and notice inventories do not complete distribution licensing.
 
+# Launch presentation qualification (2026-10-21)
+
+Version 0.11.6.dev2 adds only the approved Geo.pylePRO startup presentation and
+startup diagnostics. Raster branding shrinks on small screens; native stage text
+and an indeterminate bar cover the artwork's decorative loading area. Simulated
+display scaling and a development-host frozen build do not establish clean-machine
+or physical multi-monitor/accessibility qualification. Engineering methods and
+their release/review gates are unchanged. See `docs/implementation/Launch_Screen.md`.
+

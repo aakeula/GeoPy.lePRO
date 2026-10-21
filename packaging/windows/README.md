@@ -1,4 +1,14 @@
-# Current Windows development distribution — 0.11.6.dev1
+# Windows development distribution
+
+The launch-screen update is **0.11.6.dev2**. The version-derived build script now
+creates `dist/0.11.6.dev2` and versioned installer/portable outputs, preserving dev1.
+The spec includes `geopy_lepro/resources/images/*.png`; resources are accessed via
+`importlib.resources` in the installed app. Run the executable with `--startup-test`
+and a new output directory for an explicit splash/resource/handover check. Existing
+diagnostic flags remain splash-free. See `docs/implementation/Launch_Screen.md` for
+actual dev2 checks and limitations. The detailed dev1 qualification below is historical.
+
+## Prompt 11F Windows development distribution — 0.11.6.dev1
 
 Read docs/release/Windows_Qualification.md for build, installation, upgrade/uninstall
 and clean-machine reproduction. Read docs/implementation/Prompt_11F_Verification.md
