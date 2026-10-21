@@ -83,3 +83,9 @@ real startup-stage text and indeterminate progress. Run
 diagnostic modes bypass the splash. See [launch verification and visual limits](docs/implementation/Launch_Screen.md).
 The previous 0.11.6.dev1 release qualification below remains historical evidence;
 this presentation update does not grant engineering approval.
+
+## Assessment and improvement backlog
+
+- [Capability audit — 21 October 2026](docs/audits/Capability_Audit_2026-10-21.md): dated assessment of
+  `c434d5a387c2ec1b234be4d6e8352843d6cc595e` only, with stated evidence limits and no independent engineering approval.
+- [Improvement plan](docs/roadmap/Improvement_Plan.md): maintained backlog retaining the audit's dated baseline; progress and decisions require supporting evidence.
