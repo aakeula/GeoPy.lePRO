@@ -847,8 +847,8 @@ class QualityService:
             readiness="incomplete" if missing or open_issues else "ready_for_accountable_review",
             engineering_disposition="Not certified; accountable engineering review required",
             unsupported_checks=[
-                "PIT/dynamic analysis unavailable; external reports only",
-                "Structural/group/cap/Pe/redistribution unavailable; external "
+                "Dynamic testing unavailable; experimental PIT requires separate specialist review",
+                "Formal structural/cap acceptance unavailable; external "
                 "checked review required",
                 "Head-only survey provides no shaft inclination",
             ],

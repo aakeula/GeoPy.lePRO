@@ -115,9 +115,9 @@ class StaticPersistence:
                 if key in attachments
             ),
             unsupported_capabilities=(
-                "Uplift/lateral/bidirectional/dynamic/PIT unavailable.",
+                "Uplift/lateral/dynamic/PIT are outside this static-test activity.",
                 "Automatic working-load or foundation certification unavailable.",
-                "Settlement design prediction unavailable in Prompt6.",
+                "Experimental prediction comparisons do not approve serviceability.",
             ),
         )
         self.db.execute(

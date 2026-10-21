@@ -1,5 +1,17 @@
 # Independent-review framework — evidence and release assessment
 
+## Prompt11F,21 October2026
+
+Current feature/standards/review inventory is in Readiness_Inventory.md. No genuine
+independent acceptance has been supplied or seeded. Final regression/packaging evidence
+qualifies software only. Same-pile nonlinear/static compatibility now requires bound
+design UUID evidence; historical comparisons remain immutable. Numerical equations,
+curve parameters, capacity factors and review gates did not change. Exact build changes
+require current verification and impact review; prior approvals cannot transfer silently.
+EC2 edition/Annex/provisions/licensed copy and structural reviewer remain pending.
+Clean offline Windows, signing, distribution obligations and manual UI qualification
+remain separate release gates. Current classification: demonstration/development.
+
 ## Prompt11E monitoring extension,20 October2026
 
 Method `monitoring-differences/1`, version1 is experimental. Setup/import/reporting

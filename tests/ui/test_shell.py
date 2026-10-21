@@ -111,11 +111,14 @@ def test_keyboard_navigation_inspector_and_focus(shell):
     QTest.keyClick(shell, Qt.Key.Key_5, Qt.KeyboardModifier.AltModifier)
     QApplication.processEvents()
     assert shell.active_route == "design"
+    # A scaled desktop may start below1200 logical pixels with the dock collapsed.
+    initial_hidden = shell.inspector.isHidden()
     QTest.keyClick(shell, Qt.Key.Key_I, Qt.KeyboardModifier.AltModifier)
     QApplication.processEvents()
-    assert shell.inspector.isHidden()
+    assert shell.inspector.isHidden() is not initial_hidden
     QTest.keyClick(shell, Qt.Key.Key_I, Qt.KeyboardModifier.AltModifier)
-    assert not shell.inspector.isHidden()
+    QApplication.processEvents()
+    assert shell.inspector.isHidden() is initial_hidden
     QTest.keyClick(shell, Qt.Key.Key_K, Qt.KeyboardModifier.ControlModifier)
     QApplication.processEvents()
     assert shell.search.hasFocus()

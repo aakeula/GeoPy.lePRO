@@ -321,3 +321,16 @@ The JSON editor and conceptual drawing are not a production detailing/CAD tool.
 Clean Windows, physical manual UI/high-DPI and Excel-desktop checks, signed installer
 and distribution qualification remain separate and unperformed for this stage.
 
+# Prompt11F current qualification limits — 0.11.6.dev1
+
+Current inventory: `../release/Readiness_Inventory.md`. No independent engineering
+approval, authenticated local signature or production acceptance has been added.
+Formal standards profiles/EC2 basis remain pending. Nonlinear/static compatible
+comparison requires the same bound design UUID as well as geometry/reference declarations;
+unbound and cross-pile responses can only be inspected as incompatible comparisons.
+No engineering equation or hidden coefficient was introduced by final integration.
+Clean offline Windows, physical high-DPI/accessibility/native chooser acceptance, actual
+disk exhaustion/power loss and full interactive PRD performance workload remain unqualified.
+Use short local paths; historical long-path failure is not silently declared fixed.
+Unsigned local artifacts and notice inventories do not complete distribution licensing.
+

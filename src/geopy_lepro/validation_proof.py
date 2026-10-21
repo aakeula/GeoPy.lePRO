@@ -11,6 +11,7 @@ def run(output: Path):
     from PySide6.QtCore import QTimer
     from PySide6.QtWidgets import QDialog
 
+    from geopy_lepro import __version__
     from geopy_lepro.infrastructure.persistence.projects import LocalProjectGateway
     from geopy_lepro.infrastructure.reporting import create_report_service
     from geopy_lepro.presentation.desktop.app import create_application
@@ -25,6 +26,7 @@ def run(output: Path):
     task = window._task
     window._task = lambda fn, success=None, quiet=False: task(fn, success, quiet=True)
     evidence = dict(
+        version=__version__,
         status="running",
         frozen=bool(getattr(sys, "frozen", False)),
         independent_review="No reviewer supplied; demonstration remains pending",

@@ -1,28 +1,38 @@
-# Prompt 10 Windows demonstration distribution
+# Current Windows development distribution — 0.11.6.dev1
 
-Current build: unsigned 0.10.0.dev1 SYNTHETIC demonstration. Historical packaging
-spike notes below do not imply current installer absence. See docs/release for
-installation, backup/upgrade, limitations and acceptance evidence.
+Read docs/release/Windows_Qualification.md for build, installation, upgrade/uninstall
+and clean-machine reproduction. Read docs/implementation/Prompt_11F_Verification.md
+for actual results. The historical commands below qualify their own stage only.
+Current classification: unsigned DEMONSTRATION/DEVELOPMENT; no engineering approval.
 
-Build from the pinned requirements.lock on Windows 11 x64 / Python3.12.14, with the
-repository venv. Stage output/release/deliverables (guides, templates, synthetic backup),
-then run `packaging/windows/build.ps1`. It installs local package metadata without
-network/dependencies, inventories notices, freezes the runtime and compiles the installer.
-No clean-build bit-for-bit reproducibility claim is made: build host/timestamps may differ.
+Use Windows11 x64, Python3.12.14 and requirements.lock in the repository venv.
+Run `packaging/windows/build.ps1` from PowerShell. It refreshes editable metadata,
+collects notices, freezes from a fresh timestamped work directory into `dist/0.11.6.dev1/GeoPy.lePRO`, stages only public
+repository deliverables and compiles the versioned Inno installer. `-InstallerOnly`
+recompiles from an existing versioned bundle after documentation changes and repeats
+the mandatory source-match gate before compiling.
+Run the full checks and tools/verify_frozen_source.py before accepting any artifact.
+This pinned recipe is repeatable; byte-identical compiler/ZIP outputs are not claimed.
 
-Compiler: official Inno Setup 7.1.0 x64, downloaded from
+Compiler: Inno Setup7.1.0 x64 from the official release:
 https://github.com/jrsoftware/issrc/releases/download/is-7_1_0/innosetup-7.1.0-x64.exe
-SHA256 0362a383ed217d4c4239b5933866dd96d3eb2102737da92f80f6057a4b40df2f.
-Verify Valid Authenticode publisher Pyrsys B.V.; install CURRENTUSER without admin.
-Default compiler path output/build-tools/InnoSetup7/ISCC.exe; override -Compiler.
-The compiler publisher signature does not sign our generated application or installer.
+Recorded installer SHA256:
+0362a383ed217d4c4239b5933866dd96d3eb2102737da92f80f6057a4b40df2f.
+Default local compiler: output/build-tools/InnoSetup7/ISCC.exe; override -Compiler.
+Verify its provenance before installing a new compiler. Its publisher signature does
+not sign GeoPy.lePRO. No signing certificate/private key is present or generated.
 
-Outputs: dist/GeoPy.lePRO (keep all files), output/release/GeoPy.lePRO-0.10.0-demo-Setup.exe.
-Default per-user app directory LocalAppData/Programs/GeoPy.lePRO Demo; Start menu shortcut.
-No Python or compiler is needed by the installed application. No automatic updater.
-Uninstall preserves external projects/settings and unregistered user files.
-Run --self-test and --release-test on the actual installed copy, then qualify on a
-clean supported machine with no Python/network. Development-host runs alone are partial.
+Outputs (ignored by Git):
+- dist/0.11.6.dev1/GeoPy.lePRO/GeoPy.lePRO.exe (keep complete folder)
+- output/release/GeoPy.lePRO-0.11.6.dev1-demo-Setup.exe
+- output/release/GeoPy.lePRO-0.11.6.dev1-demo-portable.zip
+- output/release/checksums-0.11.6.dev1.json and bundle-0.11.6.dev1.json
+- output/release/deliverables-0.11.6.dev1/public-manifest.json
+
+Stable AppId, per-user installation, no wildcard project deletion, external projects
+preserved. Test install/reinstall/uninstall on the actual artifact and clean supported
+Windows without Python/internet. Development-host evidence cannot satisfy that gate.
+Application distribution license/Qt source-offer/replacement obligations remain open.
 
 ## Historical spike and module proof commands
 

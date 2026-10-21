@@ -33,7 +33,7 @@ from geopy_lepro.domain.activities import (
 
 from .construction import ConstructionPersistence
 from .designs import DesignPersistence
-from .files import WriterLease, atomic_json, digest, local_project_path
+from .files import WriterLease, atomic_json, digest, local_project_path, publish_new_directory
 from .groups import GroupPersistence
 from .imports import ImportPersistence
 from .investigation import InvestigationPersistence
@@ -932,7 +932,7 @@ class LocalProjectGateway:
             atomic_json(stage / "manifest.json", manifest)
             with closing(sqlite3.connect(stage / "project.sqlite")) as db:
                 db.executescript(SCHEMA_1 + SCHEMA_2 + f"PRAGMA user_version={SCHEMA};")
-            stage.rename(root)
+            publish_new_directory(stage, root)
         finally:
             if stage.exists():
                 shutil.rmtree(stage)

@@ -29,7 +29,9 @@ def design_tables(activity):
             ["Overall assessment", "incomplete"],
             ["Formal code verification", "blocked; no independently accepted profile"],
             ["Serviceability", "Settlement assessment not implemented"],
-            ["Structural assessment", "Not implemented"],
+            ["Structural assessment", "Not implemented within this capacity activity"],
+            ["Activity scope", "Capacity only; separate experimental settlement/section results "
+             "do not automatically satisfy formal acceptance"],
             ["Scenario", details.get("scenario")],
             ["Diagnostics", "; ".join(result.get("diagnostics", record.get("findings", [])))],
         ]

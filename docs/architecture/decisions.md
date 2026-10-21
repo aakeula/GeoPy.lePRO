@@ -1,3 +1,17 @@
+Prompt11F Windows publication follow-up: project creation has bounded retries for
+WinError5/32/33 only, with no overwrite and permanent denial still failing. Import
+qualification startup failures now produce failed JSON/exit1 rather than a windowed
+crash dialog. An observed rename denial is not attributed conclusively to antivirus
+or another process. Regression preserves previous project state and tests both transient
+and permanent cases. No engineering equation/approval state changed.
+
+Prompt11F qualification correction: PyInstaller incremental PYZ reuse retained old
+module bodies after re-analysis. Build work directories now have unique timestamps;
+mandatory source-to-frozen comparison runs before public staging/installer compilation,
+including InstallerOnly. A compiler success or matching version alone is insufficient.
+Failed/interrupted artifacts remain excluded from final qualification. No recursive
+cleanup of global developer caches is needed. See Prompt_11F_Verification.md.
+
 # Bootstrap architecture decisions
 
 ## Prompt11E /20 October2026 — offline monitoring
@@ -493,4 +507,27 @@ separate from successful numerical execution and local record-review attribution
 Historical source results and artifacts are preserved; current reviewed use never
 inherits an old version/build acceptance automatically. No prior capacity formula or
 report method was silently changed, and no normative cap/detailing method was added.
+
+# Prompt11F final integration decisions — 21 October2026
+
+Release0.11.6.dev1 remains demonstration/development. A version-derived Windows build
+recipe replaces stale0.10 installer literals; versioned bundle/work directories preserve
+older artifacts. The installer retains its AppId/per-user path and no wildcard data
+deletion. Public deliverables are staged only from explicit docs/examples/template roots;
+private managed projects and genuine signed evidence are never inferred as deliverables.
+Bundle/artifact manifests record hashes; no deterministic-byte or signing claim is made.
+The qualification runner requires exit success plus exact version/runtime JSON evidence,
+isolates native journeys in separate processes and records failures rather than filling
+gaps. Shared report providers still render immutable snapshots.
+
+Integration impact assessment: nonlinear/static comparison previously could declare
+compatibility from geometry/references without persistent pile identity. Optional model
+`pile_uuid`/`design_key` now bind to a current design with matching display ID and become
+revision dependencies. Compatible comparisons require matching stored test pile UUID.
+Existing unbound models can still run experimentally and compare as incompatible; no
+migration rewrites their historical predictions/reports. Numerical equations, factors,
+standards and method versions are unchanged. The software build and current verification
+package change; independent acceptance must be reassessed for the exact build/scope.
+New regression cases cover absent/wrong/correct identity, while the same-project journey
+exercises bound prediction/static comparison and groundwater-to-report stale propagation.
 

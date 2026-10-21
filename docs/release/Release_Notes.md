@@ -1,3 +1,29 @@
+# GeoPy.lePRO0.11.6.dev1 — integration qualification
+
+21 October2026. Unsigned **DEMONSTRATION / DEVELOPMENT**. No independent engineering
+approval or clean-machine qualification. See Readiness_Inventory.md, the current
+Acceptance_Matrix.md and implementation/Prompt_11F_Verification.md for actual evidence.
+
+- Final inventory covers implemented and unavailable features in all core/advanced
+  modules, standards dependencies, reports and remaining genuine review evidence.
+- Same-pile nonlinear/static comparison requires persistent design identity, geometry
+  and explicit reference declarations; matching diameter alone cannot establish it.
+- Extended integrated synthetic journey verifies groundwater staleness, immutable
+  issued reports and complete record/evidence/report checks after close and restore.
+- Report activity scope labels no longer globally deny implemented experimental
+  capabilities. Existing issued artifacts and engineering equations/factors unchanged.
+- Versioned bundle/installer/portable archive, pinned build recipe, public deliverable
+  staging, source security audit, qualification runner and checksums added/refreshed.
+- High-scale keyboard regression checks toggle state independent of a collapsed dock.
+
+Formal code factors, EC2 edition/Annex/project basis, licensed references and independent
+review remain pending. Group consolidation/capacity, lateral/biaxial/code structural/cap
+checks, sensor/remote monitoring and other unsupported scopes remain unavailable.
+Clean offline Windows, actual disk-full/power loss, physical UI/accessibility, interactive
+performance acceptance, signing and distribution licensing remain release gates.
+
+## Historical stage notes (their recorded versions only)
+
 # GeoPy.lePRO 0.10.0.dev1 — SYNTHETIC demonstration
 
 ## Current supplement:0.11.5.dev1 /20 October2026

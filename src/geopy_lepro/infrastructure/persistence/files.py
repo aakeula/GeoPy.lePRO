@@ -5,6 +5,7 @@ import json
 import os
 import tempfile
 from pathlib import Path
+from time import sleep
 
 from geopy_lepro.application.projects.contracts import ProjectError, ProjectLocked
 
@@ -47,6 +48,23 @@ def local_project_path(path: Path) -> Path:
     if path.suffix.casefold() != ".ngfproj":
         raise ProjectError("A project must be a directory ending in .ngfproj")
     return path
+
+
+def publish_new_directory(stage: Path, destination: Path):
+    """Bound Windows sharing/access interference; never replace an existing project.
+
+    A permanent denial still raises. Unrelated filesystem errors are not retried.
+    """
+    for attempt in range(6):
+        if destination.exists():
+            raise FileExistsError("Project destination appeared; existing contents preserved")
+        try:
+            stage.rename(destination)
+            return
+        except OSError as exc:
+            if getattr(exc, "winerror", None) not in {5, 32, 33} or attempt == 5:
+                raise
+            sleep(0.05 * 2**attempt)
 
 
 class WriterLease:

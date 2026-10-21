@@ -1,5 +1,13 @@
 # Backup, restore, upgrade and uninstall
 
+Prompt11F,0.11.6.dev1 keeps schema2 and the existing demonstration installer AppId.
+The current same-project journey checks every stored record revision/payload/freshness,
+attachment hash and registered report hash after closing the source and restoring to
+a new location. Separate validation/advanced/monitoring journeys check their histories.
+See Prompt_11F_Verification.md for actual outcomes; clean Windows and physical power-loss
+qualification remain outstanding. The build does not migrate private review evidence
+into repository or installer deliverables.
+
 Use the application Backup command to produce an .ngfpack outside the working
 .ngfproj. It captures a consistent SQLite snapshot, evidence objects and registered
 reports with hashes. Never copy only project.sqlite while a writer is open. Keep

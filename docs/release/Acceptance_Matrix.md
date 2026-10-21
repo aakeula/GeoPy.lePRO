@@ -1,52 +1,45 @@
-# PRD acceptance matrix — 0.10.0.dev1
+# PRD acceptance matrix — 0.11.6.dev1
 
-Qualification scope: development-host synthetic demonstration. PASS software checks
-never imply independent engineering acceptance. See implementation/Prompt_10_Verification.md
-and output/p10-* for actual commands, outcomes and file evidence. Pending/unperformed
-items are release gates, not acceptance passes.
+21 October2026. Classification: DEMONSTRATION / DEVELOPMENT, unsigned. Current command
+results and evidence paths: ../implementation/Prompt_11F_Verification.md. Software
+verification never supplies engineering acceptance. Historical stage reports retain
+their own evidence; the table below states current limits, not blanket PRD completion.
 
-| PRD | Status | Evidence and practical limit |
+| PRD | Current status | Evidence and practical limit |
 |---|---|---|
-| AC-01 clean Windows offline/no Python | UNPERFORMED | No clean VM available; local frozen/installed tests cannot qualify it |
-| AC-02 atomic import/rejections | SOFTWARE TESTED | tests/integration/test_imports.py and quality/static workflows; original file/row/reasons retained |
-| AC-03 SPT/stress benchmarks | PARTIAL | tests/engineering_benchmarks/test_investigation.py; predeclared arithmetic, named engineering acceptance pending |
-| AC-04 resistance/factor combinations | PARTIAL | test_axial_piles.py; synthetic explicit profiles only; formal code allowlist empty |
-| AC-05 static interpretation edge cases | SOFTWARE TESTED | test_static_tests.py; missing/intersection/regression diagnostics, no automatic capacity |
-| AC-06 revision propagation | SOFTWARE TESTED | investigation/pile/static/quality integration tests; immutable issued snapshots preserved |
-| AC-07 consistent backup/traversal | SOFTWARE TESTED | test_projects.py plus same-project release journey restore; remote destinations unsupported |
-| AC-08 forced shutdown preservation | PARTIAL | injected faults/interrupted-job recovery tests; OS power-loss qualification unperformed |
-| AC-09 provenance in engineering exports | PARTIAL | snapshot tests, independent readers and sampled PDF visual audit; all-page production document qualification outstanding |
-| AC-10 missing evidence never acceptance | SOFTWARE TESTED | test_quality_workflows.py; unified dossier remains incomplete/open issue |
-| AC-11 keyboard/1280/200% | PARTIAL | native layouts/UI automation; physical Windows high-DPI/accessibility/manual keyboard acceptance outstanding |
-| AC-12 cancellation/disk/worker failure | PARTIAL | fault injection/atomic staging tests; actual disk exhaustion/disconnected-device/power loss unperformed |
-| AC-13 pure numerical kernels | SOFTWARE TESTED | tests/unit/test_boundaries.py; spawned frozen worker proof checks Qt not imported |
-| AC-14 independent reviewer dossiers | BLOCKED | no named independent reviewer or accepted field validation supplied; methods synthetic only |
-| AC-15 activity Generate/Save As | PARTIAL | shared activity tools/central register cover persisted activity kinds; fully manual chooser audit every activity unperformed |
-| AC-16 applicable formats/register | PARTIAL | PDF/CSV/XLSX; meaningful PNG/SVG; explicit-evidence ZIP added. CSV multi-table sections, separate files outstanding |
-| AC-17 values/warnings/revisions | SOFTWARE TESTED | immutable snapshot tests; independent OOXML/CSV audit; long Excel cells losslessly segmented |
-| AC-18 preview/export failure behavior | PARTIAL | shared atomic export/Qt preview and automated UI tests; manual native chooser/denied device tests outstanding |
-| AC-19 offline packaged formats | PARTIAL | local frozen/installed release diagnostic; no network/runtime needed locally; clean-machine test unperformed |
-| AC-20 immutable regeneration/staleness | SOFTWARE TESTED | old artifact hashes/regeneration revisions/stale-state tests; no silent calculation rerun |
+| AC-01 clean Windows offline/no Python | UNPERFORMED | New installer/frozen host proofs cannot substitute for a clean VM; Windows_Qualification.md gives reproduction |
+| AC-02 atomic imports/rejections | SOFTWARE TESTED | Integration/UI import and malformed/duplicate/exclusion/rollback cases; source and row reasons preserved |
+| AC-03 SPT/stress benchmarks | NUMERICALLY VERIFIED / ENGINEERING PENDING | Predeclared independent arithmetic, refusal and energy-unit/boundary cases; no named engineering acceptance |
+| AC-04 resistance/factors | PARTIAL / FORMAL BLOCKED | Explicit numerical benchmarks and guards; formal adopted edition/Annex/authorized-factor allowlist empty |
+| AC-05 static edge cases | SOFTWARE TESTED | Branch/gauge/hold/fit/no-intersection/inconclusive tests; criterion validity and procedure acceptance separate |
+| AC-06 upstream propagation | SOFTWARE TESTED | Per-module source/geometry/action/processing/survey/baseline tests; same-project groundwater -> design/prediction/comparison stale while old snapshots remain |
+| AC-07 backup and traversal | SOFTWARE TESTED | Consistent snapshot/checksum/path-bound restore tests; current journey closes source then verifies every record/evidence/report in new location |
+| AC-08 interrupted state | PARTIAL | Injected transaction/worker/export/recovery tests pass; physical power-loss/OS termination qualification open |
+| AC-09 export provenance | PARTIAL | Stored snapshots/independent readers and representative PDF/figure visual inspection; all-page/all-field production document qualification open |
+| AC-10 missing evidence | SOFTWARE TESTED | Missing QA/test/structural evidence remains incomplete/inconclusive, no automatic certification |
+| AC-11 keyboard/size/scaling | PARTIAL | Native UI tests,1280/1440 layouts and QT_SCALE_FACTOR=2 automation; physical Windows high-DPI/accessibility/manual acceptance open |
+| AC-12 cancellation/disk/worker failures | PARTIAL | Atomic/injected ENOSPC/denial/cancel/failed worker and interrupted jobs; actual quota exhaustion/device disconnect unperformed |
+| AC-13 pure kernels | SOFTWARE TESTED | Architecture/headless tests and frozen spawned Qt-free worker probe; no formulas/SQL added to UI |
+| AC-14 independent method reviewers | BLOCKED | No genuine named accepted scope/version/build review; synthetic examples are not field validation |
+| AC-15 activity reporting | PARTIAL | Shared Generate/Preview/Save As and central register, activity-kind PDFs and module proofs; manual chooser audit every activity unperformed |
+| AC-16 applicable formats | PARTIAL | PDF/CSV/XLSX and meaningful PNG/SVG/evidence ZIP; CSV multi-table sections supported, separate-file CSV bundle unavailable |
+| AC-17 snapshot values/status | SOFTWARE TESTED | Immutable manifests/hash/register tests, independent CSV/OOXML readers; long-cell segmentation retains values; no export recalculation |
+| AC-18 preview/save failures | PARTIAL | Native Qt previews, chooser automation, cancel/overwrite/denial/interrupted-save tests; actual physical destinations/manual dialogs open |
+| AC-19 offline packaged reports | PARTIAL | Current frozen/installed host checks documented in verification record; clean offline Windows open |
+| AC-20 regeneration/staleness | SOFTWARE TESTED | Artifact hashes unchanged after source revisions, report revisions preserved; changed method/build never inherits approval |
 
-Long directory paths FAILED on the development host at293 characters; normal-length
-Unicode paths passed create/report/reopen. Automatic-backup/Save As race has a visible
-foreground queue and deterministic success/failure regression tests.
+## Performance and platform limits
 
-## Performance gate
+Reference workload:100 boreholes,20,000 interval rows,2,000 piles,50 static tests and
+1GiB attachment data. Current service timings/hardware and attachment outcomes are
+recorded in Prompt_11F_Verification.md. These are functional/data-volume observations
+on a shared development host, not isolated acceptance measurements. Startup<=10s,
+navigation<=300ms, paginated20k first view<=2s, axial<=2s and cancel<=2s remain interactive
+qualification targets, not inferred passes. Registers still load into memory.
 
-PRD workload: 100 boreholes, 20,000 rows, 2,000 piles, 50 static tests, 1 GiB evidence.
-Targets: startup <=10s, navigation <=300ms, first 20k table view <=2s, ordinary axial
-run <=2s, cancellation <=2s. Complete reference-workload/UI timing qualification
-remains UNPERFORMED unless specifically recorded in the verification log. Functional
-small synthetic workflows must not be presented as a large-workload performance pass.
-
-Measured service workload:100 BH0.208s;20,000 intervals19.887s;2,000 design piles4.355s;
-all22,100 records read0.847s. 50 static setups/600 readings stored in262.197s (data-volume only). Full paginated
-UI/50-test solver/1GiB qualification remains open.
-
-Final supplement:1GiB of distinct attachments passed storage/backup/restore at bounded
-file sizes on the full data-volume fixture. This supersedes the earlier1GiB skip.
-Installed runtime workflow/format checks, same-version reinstallation, shortcut and
-uninstall preservation passed on the development host.253 software tests passed.
-Clean Windows, independent method acceptance, physical/manual UI qualification and
-full interactive performance targets remain open. See Qualification_Final.json.
+Long directory creation failed at283 characters in the current reliability probe.
+Short Unicode paths pass; unsupported long paths remain a known platform limitation.
+A clean Windows VM, physical display/accessibility/native-dialog qualification,
+engineering acceptance, formal standards configuration, signing and distribution
+obligations are outstanding production blockers. Intentionally excluded methods are
+listed separately in Readiness_Inventory.md.

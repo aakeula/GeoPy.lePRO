@@ -129,7 +129,7 @@ class ConstructionPersistence:
             warnings=tuple(dict.fromkeys(warnings)),
             evidence=evidence,
             unsupported_capabilities=(
-                "Static-test interpretation and PIT unavailable.",
+                "Static-test interpretation and PIT are outside this construction activity.",
                 "Automatic construction acceptance unavailable.",
                 "Live reconciliation pending independent acceptance.",
             ),

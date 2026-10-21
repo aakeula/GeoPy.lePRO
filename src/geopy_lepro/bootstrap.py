@@ -127,6 +127,7 @@ def main() -> int:
     args = parser.parse_args()
     if args.monitoring_test:
         from geopy_lepro.monitoring_proof import run
+
         return run(args.monitoring_test.resolve())
     if args.validation_test:
         from geopy_lepro.validation_proof import run
@@ -138,9 +139,11 @@ def main() -> int:
         return run(args.pit_test.resolve())
     if args.structural_test:
         from geopy_lepro.structural_proof import run
+
         return run(args.structural_test.resolve())
     if args.group_test:
         from geopy_lepro.group_proof import run
+
         return run(args.group_test.resolve())
     if args.settlement_test:
         from geopy_lepro.settlement_proof import run
@@ -267,6 +270,25 @@ def run_shell_test(output: Path) -> int:
 
 
 def run_import_test(output: Path) -> int:
+    """Record early startup failure rather than leave a windowed crash dialog."""
+    try:
+        return _run_import_test(output)
+    except Exception as exc:
+        evidence = dict(
+            version=__version__,
+            frozen=bool(getattr(sys, "frozen", False)),
+            status="failed",
+            error=f"{type(exc).__name__}: {exc}",
+        )
+        try:
+            output.mkdir(parents=True, exist_ok=True)
+            (output / "import-test.json").write_text(json.dumps(evidence, indent=2), "utf-8")
+        except OSError:
+            pass  # Unwritable diagnostic destinations still produce a failed exit.
+        return 1
+
+
+def _run_import_test(output: Path) -> int:
     """Source/frozen development-host proof through the actual import wizard."""
     from uuid import uuid4
 
@@ -292,6 +314,7 @@ def run_import_test(output: Path) -> int:
     wizard.file_path.setText(str(source))
     wizard.show()
     evidence = {
+        "version": __version__,
         "status": "running",
         "frozen": bool(getattr(sys, "frozen", False)),
         "clean_machine_test": "NOT PERFORMED",

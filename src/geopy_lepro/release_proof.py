@@ -155,6 +155,8 @@ def run(output: Path):
         data = quality.prepare(qa, "SYN Operator")
         profile = approve(qa, qa.save("profile", data["profile"], "SYN Operator"))
         requirements = approve(qa, qa.save("requirements", data["requirements"], "SYN Operator"))
+        for row in data["rows"]:
+            row["vertical_datum"] = pile["vertical_datum"]
         points = [qa.save("survey", row, "SYN Operator") for row in data["rows"]]
         qa.compare(points[0].key, points[1].key, profile.key, "SYN Operator")
         issue = next(r for r in qa.records("issue") if r.payload["issue_state"] == "open")
@@ -176,6 +178,53 @@ def run(output: Path):
                 "draft incomplete dossier; missing evidence retained",
             ]
         )
+        # Prompt11F: one physical pile across design, site, tests and survey. UUIDs
+        # are authoritative; equal display names or diameters alone are insufficient.
+        assert installed.payload["pile_uuid"] == design.record_id
+        assert setup.payload["pile_uuid"] == design.record_id == data["pile_uuid"]
+        from geopy_lepro.application.settlement.demo import synthetic_model as axial_model
+
+        axial = axial_model()
+        axial.update(
+            model_key=model.key,
+            water_key=water.key,
+            pile_uuid=design.record_id,
+            design_key=design.key,
+            pile_id=pile["id"],
+            datum=pile["vertical_datum"],
+        )
+        prediction_input = session.settlements().save(
+            "settlement:input:" + str(uuid4()), axial, 0, "SYN Operator"
+        )
+        prediction_activity = session.settlements().run(prediction_input.key, "SYN Operator")
+        assert prediction_activity.execution_status.value == "succeeded"
+        prediction = next(r for r in session.list_records() if r.kind == "settlement:job")
+        stored_test = next(r for r in session.list_records() if r.kind == "static:run")
+        comparison = session.settlements().compare(
+            prediction.key,
+            stored_test.key,
+            stored_test.revision,
+            dict(
+                load_reference="Applied incremental compression, kN",
+                movement_reference="Independent reference frame, down positive mm",
+                construction_differences="SYN matched geometry; artificial uncalibrated curves",
+                purpose="Prediction comparison only; no serviceability approval",
+                branch="B1",
+                load_reference_compatible=True,
+                movement_reference_compatible=True,
+            ),
+            "SYN Operator",
+        )
+        assert comparison.payload["result"]["compatible"]
+        evidence["steps"].append("same-UUID nonlinear prediction/static comparison; no calibration")
+        evidence["integration"] = dict(
+            pile_uuid=design.record_id,
+            design=design.key,
+            installation=installed.key,
+            test=stored_test.key,
+            prediction=prediction.key,
+            comparison=comparison.key,
+        )
         selected = {}
         for activity in session.activities():
             selected.setdefault(activity.module, activity)
@@ -190,6 +239,10 @@ def run(output: Path):
         )
         # Also preserve an SPT report with the refusal diagnostics.
         selected["spt"] = spt
+        selected["settlement"] = prediction_activity
+        selected["comparison"] = next(
+            a for a in session.activities() if comparison.record_id in a.entity_ids
+        )
         selected["ground_model"] = next(
             a
             for a in session.activities()
@@ -260,15 +313,53 @@ def run(output: Path):
         window.resize(1280, 720)
         app.processEvents()
         assert window.grab().save(str(output / "report-register-1280.png"))
+        # Exercise an upstream revision after reports were issued; no solver may run
+        # implicitly and byte-identical historical snapshots/artifacts must survive.
+        old_reports = [
+            (r.artifact_path, hashlib.sha256(r.artifact_path.read_bytes()).hexdigest())
+            for r in session.list_reports()
+        ]
+        old_prediction = prediction.payload
+        changed_water = dict(water.payload, name="SYN revised groundwater scenario")
+        api.save_water(water.key, changed_water, water.revision, "SYN Operator")
+        assert session.read_record(design.key).freshness == "stale"
+        assert session.read_record(prediction.key).freshness == "stale"
+        assert session.read_record(comparison.key).freshness == "stale"
+        assert session.read_record(prediction.key).payload == old_prediction
+        assert all(hashlib.sha256(p.read_bytes()).hexdigest() == sha for p, sha in old_reports)
+        evidence["steps"].append("groundwater revision propagates stale; issued bytes preserved")
+        originals = {r.key: r for r in session.list_records()}
+        attachment_hashes = {}
+        for item in session.attachments():
+            attachment_hashes[item["attachment_id"]] = item["sha256"]
         archive = session.backup(output / "SYNTHETIC-complete.ngfpack")
+        # Close the source before restoring, then reopen the new copy independently.
+        window.session = None
+        session.close()
+        session = None
         restored_path = gateway.restore(
             archive, output / ("Restored-" + uuid4().hex[:8] + ".ngfproj"), "SYN Operator"
         )
         restored = gateway.open(restored_path, "SYN Operator")
         try:
             assert restored.manifest["project_id"] == identity
-            assert len(restored.list_reports()) == len(session.list_reports())
+            assert len(restored.list_reports()) == len(old_reports)
             assert restored.read_record(dossier.key).payload == dossier.payload
+            for key, original_record in originals.items():
+                actual = restored.read_record(key)
+                assert actual.payload == original_record.payload
+                assert actual.revision == original_record.revision
+                assert actual.freshness == original_record.freshness
+            for attachment_id, sha in attachment_hashes.items():
+                assert (
+                    hashlib.sha256(restored.attachment_path(attachment_id).read_bytes()).hexdigest()
+                    == sha
+                )
+            for report in restored.list_reports():
+                assert (
+                    hashlib.sha256(report.artifact_path.read_bytes()).hexdigest()
+                    == report.manifest.artifact_sha256
+                )
         finally:
             restored.close()
         evidence["steps"].append("backup/restore same project identity, reports and dossier")

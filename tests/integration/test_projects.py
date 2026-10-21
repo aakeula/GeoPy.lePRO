@@ -6,6 +6,7 @@ import subprocess
 import sys
 import zipfile
 from contextlib import closing
+from pathlib import Path
 
 import pytest
 from pypdf import PdfReader
@@ -25,6 +26,48 @@ from geopy_lepro.infrastructure.reporting import create_report_service
 @pytest.fixture
 def gateway(tmp_path):
     return LocalProjectGateway(tmp_path / "settings", create_report_service())
+
+
+def test_project_creation_survives_transient_windows_publish_lock(gateway, tmp_path, monkeypatch):
+    rename = Path.rename
+    failures = []
+
+    def interrupted(path, target):
+        if path.name.startswith(".creating-") and len(failures) < 2:
+            failures.append(True)
+            error = PermissionError("TEST ONLY sharing interference")
+            error.winerror = 32
+            raise error
+        return rename(path, target)
+
+    monkeypatch.setattr(Path, "rename", interrupted)
+    monkeypatch.setattr("geopy_lepro.infrastructure.persistence.files.sleep", lambda _: None)
+    s = gateway.create(tmp_path / "SYN-publish.ngfproj", dict(name="SYN", code="SYN"), "TEST")
+    try:
+        assert s.read_record("project").payload["name"] == "SYN"
+        s.generate_activity_report(s.activities()[0].activity_id)
+        assert len(failures) == 2
+    finally:
+        s.close()
+
+
+def test_permanent_publish_denial_never_creates_success(gateway, tmp_path, monkeypatch):
+    target = tmp_path / "SYN-denied.ngfproj"
+    original = Path.rename
+
+    def denied(path, destination):
+        if path.name.startswith(".creating-"):
+            error = PermissionError("TEST ONLY permanent denial")
+            error.winerror = 5
+            raise error
+        return original(path, destination)
+
+    monkeypatch.setattr(Path, "rename", denied)
+    monkeypatch.setattr("geopy_lepro.infrastructure.persistence.files.sleep", lambda _: None)
+    with pytest.raises(PermissionError):
+        gateway.create(target, dict(name="SYN", code="SYN"), "TEST")
+    assert not target.exists()
+    assert not list(tmp_path.glob(".creating-*"))
 
 
 @pytest.fixture

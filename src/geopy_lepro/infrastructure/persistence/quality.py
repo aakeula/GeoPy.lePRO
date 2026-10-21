@@ -150,8 +150,8 @@ class QualityPersistence:
                 if k in attachments
             ),
             unsupported_capabilities=(
-                "PIT/dynamic processing unavailable; external attributed reports only",
-                "Structural/group/cap/Pe/redistribution unavailable",
+                "Dynamic testing unavailable; experimental PIT is not automatic QA acceptance",
+                "Formal structural/cap acceptance and validated redistribution unavailable",
                 "No head-only inclination or automatic remedy/certification",
             ),
         )

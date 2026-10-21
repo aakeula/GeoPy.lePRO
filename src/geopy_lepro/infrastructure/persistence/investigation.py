@@ -163,7 +163,7 @@ class InvestigationPersistence:
             )
             if module == "design"
             else (
-                "Pile-capacity/settlement solvers and standards compliance unavailable.",
+                "Pile resistance/settlement and formal standards checks are outside this activity.",
                 "Empirical soil-property correlations and cross-sections unavailable.",
             ),
         )

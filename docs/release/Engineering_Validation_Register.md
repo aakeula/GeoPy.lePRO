@@ -1,4 +1,29 @@
-# Current validation-evidence framework — 0.11.2.dev1
+# Current validation-evidence framework — 0.11.6.dev1
+
+Prompt11F inventory: [Readiness_Inventory.md](Readiness_Inventory.md). Every implemented
+method remains experimental and awaits genuine independent accepted evidence. The
+table below is historical; 11C elastic groups,11D generic sections and11E monitoring
+are now implemented within their own documented scope. This does not enable group
+capacity/consolidation, code structural/cap checks or automated monitoring acceptance.
+
+Current method IDs/versions/scopes/dossiers are exposed by
+`application.validation.catalogue.method_catalogue()` and the Validation & Reviews
+workspace. Predeclared tolerances and benchmark origins are in each method dossier
+and permitted fixture. Software run logs are not automatically engineering packages.
+
+Reviewed-use requirements for every method: exact method version/software build/scope;
+primary equations and applicability; adopted editions/annexes/clauses and authorized
+configuration where relevant; independently established benchmarks with expected units,
+tolerances and origin; actual verification runs; permitted representative external
+evidence; qualified independent reviewer identity/relationship/conflicts; dated findings,
+restrictions and unresolved-issue resolution, review document/hash and authorized
+registrar decision. Do not generate expectations with the solver under test. Synthetic
+fixtures verify numerical behaviour only. Typed names/hashes do not authenticate reviews.
+
+Formal structural use additionally requires every item in
+`../engineering/Structural_Review_Enablement_Checklist.md`. No standard edition or
+National Annex was silently adopted for11F. Comparison identity guards change data
+eligibility, not t-z/q-z equations: impact assessment in architecture/decisions.md.
 
 Read [the current method/evidence assessment](Validation_Framework_Assessment.md) and
 [workspace guide](../user/Validation_and_Reviews.md). The historical register below

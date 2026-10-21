@@ -47,6 +47,17 @@ class SettlementService:
             dependencies[key] = record.revision
         ground = self.repository.read_record(payload["model_key"]).payload
         water = self.repository.read_record(payload["water_key"]).payload
+        if payload.get("pile_uuid"):
+            design = self.repository.read_record(payload.get("design_key", ""))
+            if (
+                not design
+                or design.kind != "design:input"
+                or design.record_id != payload["pile_uuid"]
+                or design.payload.get("pile", {}).get("id") != payload["pile_id"]
+                or design.freshness != "current"
+            ):
+                raise ProjectError("Prediction pile identity requires its current design record")
+            dependencies[design.key] = design.revision
         if water.get("model_key") != payload["model_key"]:
             raise ProjectError("Groundwater must belong to selected model")
         if ground.get("length_unit") != "m" or payload["datum"] != ground.get("vertical_datum"):
@@ -162,8 +173,14 @@ class SettlementService:
                 "reference_id",
             )
         }
+        checks["prediction_pile_uuid"] = value.get("pile_uuid")
+        checks["test_pile_uuid"] = setup.get("pile_uuid")
+        checks["same_pile"] = bool(value.get("pile_uuid")) and (
+            value["pile_uuid"] == setup.get("pile_uuid")
+        )
         compatible = (
-            declarations.get("load_reference_compatible") is True
+            checks["same_pile"]
+            and declarations.get("load_reference_compatible") is True
             and declarations.get("movement_reference_compatible") is True
             and checks["geometry_unit"] == "m"
             and checks["diameter"] == value["diameter_m"]
